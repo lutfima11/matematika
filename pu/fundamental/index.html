@@ -1,0 +1,982 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Penalaran Umum UTBK</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Materi belajar interaktif Penalaran Umum UTBK dalam bahasa Indonesia. Berisi rumus logika bernotasi MathJax, simulator tabel kebenaran, penguji argumen, diagram Venn, latihan pola bilangan, soal analitik langkah demi langkah, game kesesatan berpikir, kuis, pengatur waktu, dan rencana latihan 4 minggu. Tampilan putih dengan aksen gradient ungu-merah muda-oranye. Mirip aplikasi belajar atau modul TPS/TPS SNBT.">
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],processEscapes:true},svg:{fontCache:'global'},options:{enableMenu:false}};</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<style>
+/* Layout: sticky pill nav over a white page; gradient hero with a live teaser; each section = one interactive widget set. Single light look by choice. */
+:root{
+  --bg:#ffffff; --ink:#15162E; --muted:#5A5E7A; --line:#E7E8F4; --soft:#F6F6FD;
+  --violet:#6D5EF5; --pink:#D6338F; --amber:#FF9A5A;
+  --grad:linear-gradient(110deg,#6D5EF5 0%,#D6338F 100%);
+  --grad-wide:linear-gradient(100deg,#6D5EF5,#E0409F 55%,#FF8A4C);
+  --good:#0E8F6B; --good-bg:#E4F6F0; --bad:#D92D4B; --bad-bg:#FDEAEE;
+  --f-display:'Plus Jakarta Sans',system-ui,sans-serif;
+  --f-body:'Inter',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:#fff}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid rgba(109,94,245,.55);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.gt{background:var(--grad-wide);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:var(--f-mono)}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-direction:column;gap:6px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;font:800 16px var(--f-display);letter-spacing:-.01em}
+.logo{width:28px;height:28px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#fff;font:800 13px var(--f-display)}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font:600 13.5px var(--f-body);padding:7px 12px;border-radius:999px;transition:background .2s,color .2s}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+.nav a[aria-current=true]{background:var(--grad);color:#fff}
+.bar{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--grad-wide);transform:scaleX(var(--p,0));transform-origin:left}
+@media(min-width:900px){.top .wrap{flex-direction:row;align-items:center;justify-content:space-between}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:56px 40px}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+.b1{width:420px;height:420px;left:-120px;top:-140px;background:#B9AEFF}
+.b2{width:380px;height:380px;right:-100px;top:-60px;background:#FFB6D5}
+.b3{width:320px;height:320px;right:22%;bottom:-180px;background:#FFD2A8}
+.hero .wrap{position:relative;display:grid;gap:36px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 13px var(--f-body);color:var(--muted);box-shadow:0 6px 18px -10px rgba(109,94,245,.4)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--grad);display:block;margin-left:6px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.9rem);font-weight:800;letter-spacing:-.035em;margin-top:18px}
+.hero .sub{margin-top:18px;font-size:1.1rem;color:var(--muted);max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;text-decoration:none;font:700 15px var(--f-display);padding:13px 22px;border-radius:14px;transition:transform .15s,box-shadow .2s,filter .2s}
+.btn.pri{background:var(--grad);color:#fff;box-shadow:0 14px 28px -12px rgba(214,51,143,.65)}
+.btn.pri:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn.gho{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.gho:hover{border-color:var(--violet);transform:translateY(-2px)}
+.btn.sm{padding:9px 16px;font-size:14px;border-radius:12px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font:800 1.7rem var(--f-display);letter-spacing:-.02em}
+.stats span{font-size:.85rem;color:var(--muted)}
+.teaser{background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border:1px solid #fff;border-radius:26px;padding:22px;box-shadow:0 30px 60px -28px rgba(109,94,245,.5),0 0 0 1px var(--line)}
+.teaser h3{font-size:1rem;margin-bottom:4px}
+.teaser .hint{font-size:.88rem;color:var(--muted);margin-bottom:16px}
+.tz-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tz-eq{display:flex;align-items:center;gap:10px;margin-top:16px;padding:14px;border-radius:16px;background:var(--soft);font:700 1.15rem var(--f-display);flex-wrap:wrap}
+.tz-eq .res{margin-left:auto}
+
+/* section scaffolding */
+.sec{padding-block:68px 8px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 12px var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:var(--grad)}
+.sec h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;letter-spacing:-.03em;margin-top:12px}
+.lead{color:var(--muted);max-width:68ch;margin-top:12px}
+.sub-h{font:800 1.15rem var(--f-display);margin:40px 0 14px;display:flex;align-items:center;gap:10px}
+.sub-h small{font:500 .85rem var(--f-body);color:var(--muted)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;min-width:0;box-shadow:0 1px 2px rgba(21,22,46,.04),0 16px 36px -22px rgba(109,94,245,.3)}
+.gb{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box}
+.callout{display:flex;gap:14px;align-items:flex-start;border-radius:18px;padding:18px 20px;background:linear-gradient(110deg,rgba(109,94,245,.1),rgba(214,51,143,.08) 60%,rgba(255,154,90,.12));border:1px solid rgba(109,94,245,.18);margin-top:20px}
+.callout .ic{flex:none;width:34px;height:34px;border-radius:11px;background:var(--grad);color:#fff;display:grid;place-items:center;font:800 15px var(--f-display)}
+.callout p{min-width:0}
+.tbl-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 12px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--soft);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.ctr th,.ctr td{text-align:center;vertical-align:middle}
+
+/* shared widgets */
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:12px;font:600 13.5px var(--f-body);color:var(--muted);transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:0 8px 16px -8px rgba(214,51,143,.7)}
+.v{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;font:800 13px var(--f-display)}
+.v.t{background:var(--good-bg);color:var(--good)}
+.v.f{background:var(--bad-bg);color:var(--bad)}
+.tog{min-width:92px;padding:10px 18px;border-radius:14px;border:2px solid var(--line);background:#fff;font:800 15px var(--f-display);transition:all .2s;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.tog[aria-pressed=true]{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.tog[aria-pressed=false]{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.lab{font:800 1.3rem var(--f-display);font-style:italic}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:18px}
+.tile{padding:14px;border-radius:16px;background:var(--soft);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.tile span{font:700 14px var(--f-display)}
+.note{margin-top:14px;font-size:.93rem;color:var(--muted)}
+.row-active td{background:rgba(109,94,245,.1)}
+tr.clk{cursor:pointer}
+tr.clk:hover td{background:var(--soft)}
+.verdict{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;font:700 14px var(--f-display);margin-top:14px}
+.verdict.ok{background:var(--good-bg);color:var(--good)}
+.verdict.no{background:var(--bad-bg);color:var(--bad)}
+.rowp td{background:rgba(255,154,90,.14)}
+.rowx td{background:var(--bad-bg)}
+select{font:600 14px var(--f-body);padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:6px}
+
+/* mcq */
+.mcq .mq-q{font-weight:600;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover:not([disabled]){border-color:var(--violet);background:var(--soft);transform:translateX(2px)}
+.opt .key{flex:none;width:26px;height:26px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font:800 12px var(--f-display);color:var(--violet)}
+.opt.ok{border-color:var(--good);background:var(--good-bg)}
+.opt.ok .key{background:var(--good);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad .key{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:.94rem}
+.fb b{font-family:var(--f-display)}
+.fb.ok b{color:var(--good)}
+.fb.no b{color:var(--bad)}
+.prog{height:8px;border-radius:8px;background:#ECEDF8;overflow:hidden}
+.prog i{display:block;height:100%;width:var(--w,0%);background:var(--grad-wide);border-radius:8px;transition:width .4s}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;font:600 .88rem var(--f-body);color:var(--muted)}
+.score{display:inline-flex;gap:6px;align-items:center;padding:5px 12px;border-radius:999px;background:var(--soft);font:700 13px var(--f-display);color:var(--ink)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:28px}
+.sk{border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:10px;transition:all .2s}
+.sk:hover{transform:translateY(-3px);border-color:var(--violet)}
+.sk .g{width:40px;height:40px;border-radius:13px;background:var(--grad-wide);color:#fff;display:grid;place-items:center;font:800 13px var(--f-display)}
+.sk .g svg{width:26px;height:26px;display:block}
+.sk b{font:700 .95rem var(--f-display)}
+.sk[aria-pressed=true]{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;box-shadow:0 18px 30px -20px rgba(109,94,245,.7)}
+.skpanel{margin-top:14px}
+.skpanel dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:0}
+.skpanel dt{font:700 12px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--violet);margin-bottom:4px}
+.skpanel dd{margin:0}
+.skpanel .go{margin-top:16px}
+
+/* mini venn */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.cat{padding:16px;border-radius:18px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:8px}
+.cat>svg{width:100%;max-width:150px;align-self:center}
+.cat b{font:700 .95rem var(--f-display)}
+.cat span{font-size:.86rem;color:var(--muted)}
+.cat .cd{font-size:.92rem;color:var(--violet)}
+
+/* syllogism cards */
+.syl{display:grid;gap:12px}
+.sy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 18px;align-items:center;padding:16px 18px;border:1.5px solid var(--line);border-radius:18px;background:#fff}
+.sy.done.ok{border-color:var(--good);background:var(--good-bg)}
+.sy.done.bad{border-color:var(--bad);background:var(--bad-bg)}
+.sy .t{font-weight:600}
+.sy .t em{display:block;font-style:normal;font-weight:400;color:var(--muted);font-size:.9rem;margin-top:2px}
+.sy .why{grid-column:1/-1;font-size:.92rem}
+.sy .bt{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:560px){.sy{grid-template-columns:minmax(0,1fr)}}
+
+/* venn demo */
+.vd svg{width:100%;max-width:460px;display:block;margin:0 auto}
+.vd .pv{transition:transform .6s cubic-bezier(.3,.8,.3,1)}
+
+/* trainer */
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nchip{min-width:54px;height:54px;padding:0 12px;border-radius:16px;display:grid;place-items:center;background:var(--soft);font:800 1.25rem var(--f-display);border:1.5px solid var(--line)}
+.nchip.q{background:var(--grad);color:#fff;border-color:transparent}
+.nchip.dl{height:34px;min-width:44px;font-size:.9rem;background:#fff;border-style:dashed;color:var(--violet)}
+.ans{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ans input{width:120px;font:700 1.1rem var(--f-display);padding:11px 14px;border-radius:14px;border:2px solid var(--line);color:var(--ink);background:#fff}
+.ans input:focus{outline:none;border-color:var(--violet)}
+
+/* queue solver */
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.slot{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;border:2px dashed var(--line);font:800 1.5rem var(--f-display);color:#B6B9D2;position:relative;transition:all .35s;max-height:92px;width:100%}
+.slot small{position:absolute;top:6px;left:9px;font:600 11px var(--f-body);color:var(--muted)}
+.slot.fill{border-style:solid;border-color:transparent;background:var(--grad);color:#fff}
+.slot.hit{box-shadow:0 0 0 4px rgba(255,154,90,.5)}
+.blocks{display:flex;gap:10px;flex-wrap:wrap;min-height:50px;margin-top:16px}
+.blk{display:flex;border-radius:14px;overflow:hidden;border:2px solid var(--violet);animation:pop .35s}
+.blk span{padding:8px 16px;font:800 1.1rem var(--f-display);background:#fff}
+.blk span+span{border-left:2px solid var(--violet)}
+@keyframes pop{from{transform:scale(.85);opacity:.3}to{transform:none;opacity:1}}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:9px;height:9px;border-radius:50%;background:#DCDEF0;transition:background .2s}
+.dots i.on{background:var(--violet)}
+.rules{margin:0 0 18px;padding-left:20px;display:grid;gap:4px}
+.rules li.cur{font-weight:700;color:var(--violet)}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+
+/* flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.flip{min-height:112px;text-align:left;border-radius:18px;padding:16px;border:1.5px solid var(--line);background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:all .25s}
+.flip b{font:700 1rem var(--f-display)}
+.flip small{color:var(--violet);font-weight:600}
+.flip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
+.flip[aria-pressed=true] small{color:rgba(255,255,255,.85)}
+
+/* argument anatomy */
+.arg{font-size:1.08rem;line-height:2}
+.arg span{padding:2px 6px;border-radius:8px;transition:background .25s,box-shadow .25s}
+.arg.sP span.p{background:rgba(109,94,245,.16)}
+.arg.sK span.k{background:rgba(214,51,143,.16);box-shadow:inset 0 -3px 0 var(--pink)}
+.asm{margin-top:14px;padding:14px 16px;border-radius:14px;border:2px dashed var(--amber);background:rgba(255,154,90,.08)}
+.asm b{font-family:var(--f-display)}
+.rolechips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.rc{padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 13px var(--f-body);display:inline-flex;align-items:center;gap:8px}
+.rc i{width:10px;height:10px;border-radius:50%}
+.rc[aria-pressed=true]{background:var(--soft);border-color:var(--violet)}
+.rc[aria-pressed=false]{opacity:.55}
+
+/* checklist */
+.checks{display:grid;gap:8px;margin-top:12px}
+.checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:.94rem}
+.checks input{appearance:none;flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #C9CBE3;margin-top:2px;display:grid;place-items:center;transition:all .15s;background:#fff}
+.checks input:checked{background:var(--grad);border-color:transparent}
+.checks input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.checks input:checked+span{color:var(--muted);text-decoration:line-through}
+.week h4{font-size:1rem}
+.week .tag{font:700 11px var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--violet)}
+
+/* timer */
+.timer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:560px){.timer{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.timer .ctl{justify-content:center}}
+.ring{position:relative;width:160px;height:160px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font:800 2.4rem var(--f-display);font-variant-numeric:tabular-nums}
+.ring .num small{display:block;font:600 12px var(--f-body);color:var(--muted);text-align:center;margin-top:-6px}
+.tabnum{font-variant-numeric:tabular-nums}
+
+/* quiz result */
+.res-ring{width:150px;height:150px;border-radius:50%;background:conic-gradient(#6D5EF5,#D6338F calc(var(--s)*1%),#ECEDF8 0);display:grid;place-items:center;margin:8px auto 16px}
+.res-ring div{width:118px;height:118px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 2rem var(--f-display)}
+.center{text-align:center}
+
+details.ac{border:1px solid var(--line);border-radius:16px;background:#fff;padding:0 18px}
+details.ac+details.ac{margin-top:10px}
+details.ac summary{list-style:none;cursor:pointer;padding:15px 0;font:700 .98rem var(--f-display);display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.ac summary::-webkit-details-marker{display:none}
+details.ac summary::after{content:"+";width:26px;height:26px;border-radius:9px;background:var(--soft);display:grid;place-items:center;color:var(--violet);font:700 16px var(--f-display);flex:none;transition:transform .2s}
+details.ac[open] summary::after{content:"–";background:var(--grad);color:#fff}
+details.ac .in{padding:0 0 16px;color:var(--muted)}
+ul.tick{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.tick li{display:flex;gap:10px}
+ul.tick li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--grad);margin-top:.6em}
+
+mjx-container[jax="SVG"]{color:inherit}
+mjx-container[jax="SVG"][display="true"]{margin:.5em 0!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.ctr th{font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.tile span{font-size:17px}
+.tz-eq mjx-container{font-size:110%}
+footer{margin-top:80px;padding-block:36px 56px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="logo">PU</span>Penalaran Umum UTBK</div>
+    <nav class="nav" id="nav" aria-label="Bagian materi">
+      <a href="#gambaran">Gambaran</a><a href="#logika">Logika</a><a href="#deduktif">Deduktif</a><a href="#induktif">Induktif</a><a href="#analitik">Analitik</a><a href="#kritis">Kritis</a><a href="#latihan">Latihan</a><a href="#strategi">Strategi</a>
+    </nav>
+  </div>
+  <div class="bar" id="bar"></div>
+</header>
+
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill"><i></i>Materi fundamental · bisa dicoba langsung</span>
+      <h1>Belajar <span class="gt">Penalaran Umum</span> dengan mencoba, bukan menghafal.</h1>
+      <p class="sub">Ubah nilai kebenaran, uji argumen, geser diagram Venn, tebak pola bilangan, lalu kerjakan kuis. Semua konsep inti subtes ini ada di satu halaman.</p>
+      <div class="cta">
+        <a class="btn pri" href="#gambaran">Mulai belajar →</a>
+        <a class="btn gho" href="#latihan">Langsung latihan</a>
+      </div>
+      <div class="stats">
+        <div><b>5</b><span>keterampilan inti</span></div>
+        <div><b>±30</b><span>soal per subtes</span></div>
+        <div><b>±1 mnt</b><span>waktu per soal</span></div>
+      </div>
+    </div>
+    <div class="teaser" aria-label="Coba cepat">
+      <h3>Coba sekarang</h3>
+      <p class="hint">Klik $p$ dan $q$. Kapan "jika $p$ maka $q$" salah?</p>
+      <div class="tz-row">
+        <span class="lab">$p$</span><button class="tog" id="hp" aria-pressed="true">B</button>
+        <span class="lab">$q$</span><button class="tog" id="hq" aria-pressed="true">B</button>
+      </div>
+      <div class="tz-eq"><span>$p \to q$</span><span>=</span><span class="res" id="hres"></span></div>
+      <p class="note" id="hnote"></p>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+<!-- GAMBARAN -->
+<section class="sec" id="gambaran">
+  <span class="eyebrow">Gambaran subtes</span>
+  <h2>Lima keterampilan, satu prinsip</h2>
+  <p class="lead">Subtes ini menguji kemampuan menarik kesimpulan yang sah dari informasi yang diberikan. Soal berupa teks, tabel, atau cerita pendek dengan pertanyaan, dan semua bahan jawaban sudah ada di soal. Klik tiap keterampilan untuk melihat isinya.</p>
+  <div class="skills" id="skills" role="group" aria-label="Keterampilan"></div>
+  <div class="card skpanel gb" id="skpanel" aria-live="polite"></div>
+  <div class="callout"><span class="ic">!</span><p><b>Jawab hanya berdasarkan informasi di soal.</b> Pengetahuan pribadi yang bertentangan dengan premis diabaikan. Premis dianggap benar.</p></div>
+</section>
+
+<!-- LOGIKA -->
+<section class="sec" id="logika">
+  <span class="eyebrow">Logika proposisi</span>
+  <h2>Nilai kebenaran yang bisa Anda ubah</h2>
+  <p class="lead">Proposisi adalah kalimat yang bernilai benar (B) atau salah (S), tidak keduanya. Kalimat tanya dan perintah bukan proposisi. Notasi: $\neg$ negasi, $\land$ "dan", $\lor$ "atau", $\to$ "jika … maka", $\leftrightarrow$ "jika dan hanya jika".</p>
+
+  <div class="sub-h">Simulator tabel kebenaran <small>klik tombol atau baris tabel</small></div>
+  <div class="card">
+    <div class="tz-row">
+      <span class="lab">$p$</span><button class="tog" id="tp" aria-pressed="true">B</button>
+      <span class="lab" style="margin-left:14px">$q$</span><button class="tog" id="tq" aria-pressed="true">B</button>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <p class="note" id="tnote"></p>
+    <div class="tbl-wrap" style="margin-top:16px"><table class="ctr" id="ttab"></table></div>
+    <p class="note">"Atau" dalam logika bersifat inklusif: benar jika salah satu atau keduanya benar.</p>
+  </div>
+
+  <div class="sub-h">Rumus kunci</div>
+  <div class="card">
+$$p\to q\;\equiv\;\neg q\to\neg p\;\equiv\;\neg p\lor q$$
+$$\neg(p\land q)\equiv\neg p\lor\neg q\qquad\neg(p\lor q)\equiv\neg p\land\neg q$$
+$$\neg(p\to q)\equiv p\land\neg q\qquad p\leftrightarrow q\equiv(p\to q)\land(q\to p)$$
+  </div>
+
+  <div class="sub-h">Penguji ekuivalensi <small>dua bentuk dianggap ekuivalen bila kolomnya sama di semua baris</small></div>
+  <div class="card">
+    <select id="eqsel" aria-label="Pilih pasangan bentuk"></select>
+    <div class="tbl-wrap" style="margin-top:14px"><table class="ctr" id="eqtab"></table></div>
+    <div id="eqv"></div>
+    <p class="note">Konvers $q\to p$ dan invers $\neg p\to\neg q$ tidak ekuivalen dengan $p\to q$. Hanya kontraposisi $\neg q\to\neg p$ yang selalu ekuivalen.</p>
+  </div>
+
+  <div class="sub-h">Penguji penarikan kesimpulan <small>cari baris yang menjadi contoh penyangkal</small></div>
+  <div class="card">
+    <select id="argsel" aria-label="Pilih bentuk argumen"></select>
+    <div class="tbl-wrap" style="margin-top:14px"><table class="ctr" id="argtab"></table></div>
+    <div class="legend"><span><i style="background:rgba(255,154,90,.4)"></i>semua premis benar</span><span><i style="background:var(--bad-bg);border:1px solid var(--bad)"></i>contoh penyangkal</span></div>
+    <div id="argv"></div>
+  </div>
+
+  <div class="sub-h">Ingkaran kuantor</div>
+  <div class="card">
+    <div class="seg" id="qseg" role="group" aria-label="Pilih pernyataan"></div>
+    <div class="grid g2" style="margin-top:18px">
+      <div><div class="eyebrow">Pernyataan</div><p id="qs" style="font:700 1.15rem var(--f-display);margin-top:8px"></p></div>
+      <div><div class="eyebrow">Ingkarannya</div><p id="qn" style="font:700 1.15rem var(--f-display);margin-top:8px" class="gt"></p></div>
+    </div>
+    <div id="qf"></div><p class="note" id="qt"></p>
+  </div>
+</section>
+
+<!-- DEDUKTIF -->
+<section class="sec" id="deduktif">
+  <span class="eyebrow">Penalaran deduktif</span>
+  <h2>Kesimpulan yang pasti, bukan yang mungkin</h2>
+  <p class="lead">Deduksi bergerak dari premis umum ke kesimpulan khusus. Jika premis benar dan bentuknya sah, kesimpulan pasti benar. Uji dengan pertanyaan: apakah kesimpulan ini harus benar, bukan sekadar mungkin benar?</p>
+
+  <div class="sub-h">Empat bentuk pernyataan kategorik</div>
+  <div class="cats" id="cats"></div>
+  <p class="note">"Sebagian" berarti minimal satu, bisa juga semuanya. "Sebagian $A$ adalah $B$" tidak otomatis berarti "sebagian $A$ bukan $B$".</p>
+
+  <div class="sub-h">Sah atau tidak sah? <small>tebak dulu, lalu lihat alasannya</small></div>
+  <div class="meta"><span id="sylmeta"></span><span class="score" id="sylscore">0 / 7 benar</span></div>
+  <div class="syl" id="syl"></div>
+
+  <div class="sub-h">Diagram Venn: satu gambar penolak sudah cukup</div>
+  <div class="card vd">
+    <p><b>Premis 1:</b> Semua dokter adalah lulusan fakultas kedokteran. <b>Premis 2:</b> Sebagian lulusan fakultas kedokteran menjadi peneliti.<br><b>Kesimpulan?</b> Sebagian dokter adalah peneliti.</p>
+    <div class="seg" style="margin:14px 0" id="vseg" role="group" aria-label="Pilih gambar"><button aria-pressed="true" data-v="1">Gambar 1</button><button aria-pressed="false" data-v="2">Gambar 2</button></div>
+    <svg viewBox="0 0 400 260" role="img" aria-label="Diagram Venn dokter, lulusan kedokteran, dan peneliti">
+      <circle cx="200" cy="135" r="120" fill="rgba(109,94,245,.12)" stroke="#6D5EF5" stroke-width="2.5"/>
+      <text x="200" y="50" font-size="14" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle" dominant-baseline="central" fill="#4B3FD1" font-size="13">Lulusan kedokteran</text>
+      <circle cx="135" cy="145" r="50" fill="rgba(214,51,143,.16)" stroke="#D6338F" stroke-width="2.5"/>
+      <circle class="pv" id="pc" cx="265" cy="145" r="50" fill="rgba(255,154,90,.28)" stroke="#E8782B" stroke-width="2.5"/>
+      <text class="pv" id="dl" x="135" y="145" font-size="14" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle" dominant-baseline="central" fill="#15162E">Dokter</text>
+      <text class="pv" id="pl" x="265" y="145" font-size="14" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle" dominant-baseline="central" fill="#15162E">Peneliti</text>
+    </svg>
+    <div class="verdict no" id="vv"></div>
+    <p class="note" id="vn"></p>
+  </div>
+</section>
+
+<!-- INDUKTIF -->
+<section class="sec" id="induktif">
+  <span class="eyebrow">Penalaran induktif</span>
+  <h2>Kesimpulan yang paling mungkin</h2>
+  <p class="lead">Induksi bergerak dari fakta khusus ke kesimpulan umum. Jawaban terbaik adalah yang paling didukung data dan paling sedikit menambah asumsi.</p>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><h4>Generalisasi</h4><p class="note">Dari sampel ke populasi. Periksa ukuran dan keterwakilan sampel.</p></div>
+    <div class="card"><h4>Analogi</h4><p class="note">$A$ mirip $B$ dalam sifat $X$, maka mungkin mirip dalam $Y$. Periksa relevansi kesamaannya.</p></div>
+    <div class="card"><h4>Sebab-akibat</h4><p class="note">$X$ terjadi sebelum $Y$ belum tentu $X$ penyebabnya. Cari penyebab lain dan arah terbalik.</p></div>
+    <div class="card"><h4>Pola</h4><p class="note">Aturan harus cocok dengan semua data, bukan hanya beberapa suku awal.</p></div>
+  </div>
+
+  <div class="sub-h">Rumus suku ke-$n$</div>
+  <div class="grid g3">
+    <div class="card"><h4>Aritmetika</h4>$$U_n=a+(n-1)b$$<p class="note">Selisih tetap $b$.</p></div>
+    <div class="card"><h4>Geometri</h4>$$U_n=a\,r^{\,n-1}$$<p class="note">Rasio tetap $r$.</p></div>
+    <div class="card"><h4>Kuadrat</h4>$$U_n=n^2$$<p class="note">$1, 4, 9, 16, \dots$</p></div>
+    <div class="card"><h4>Fibonacci</h4>$$U_n=U_{n-1}+U_{n-2}$$<p class="note">$1, 1, 2, 3, 5, \dots$</p></div>
+    <div class="card"><h4>Selisih bertingkat</h4>$$U_n=an^2+bn+c$$<p class="note">Selisih kedua tetap, misalnya $1, 2, 4, 7, 11, \dots$</p></div>
+  </div>
+
+  <div class="sub-h">Pelatih pola bilangan <small>urutan cek: selisih, rasio, selisih dari selisih, lalu selang-seling</small></div>
+  <div class="card" id="pat"></div>
+
+  <div class="sub-h">Analogi hubungan kata <small>tentukan hubungan pasangan pertama dalam satu kalimat</small></div>
+  <div class="grid g3" id="ana"></div>
+
+  <div class="sub-h">Menilai kekuatan kesimpulan</div>
+  <ul class="tick card" style="list-style:none;margin:0">
+    <li>Kesimpulan lebih kuat bila datanya banyak, beragam, dan tidak ada kasus yang bertentangan.</li>
+    <li>Kata "selalu", "semua", "pasti" pada kesimpulan induktif biasanya terlalu kuat. Pilih "cenderung" atau "sebagian besar".</li>
+    <li>Korelasi tidak sama dengan sebab-akibat.</li>
+  </ul>
+</section>
+
+<!-- ANALITIK -->
+<section class="sec" id="analitik">
+  <span class="eyebrow">Penalaran analitik</span>
+  <h2>Ubah teks menjadi gambar sebelum menjawab</h2>
+  <p class="lead">Soal analitik memberi beberapa aturan dan meminta Anda menentukan susunan yang mungkin. Kuncinya adalah membuat kerangka visual: garis untuk urutan, tabel untuk jadwal, kotak untuk kelompok.</p>
+
+  <div class="sub-h">Pecahkan soal antrean langkah demi langkah</div>
+  <div class="card">
+    <p><b>Soal.</b> Lima orang (P, Q, R, S, T) mengantre. Siapa di posisi ketiga?</p>
+    <ol class="rules" id="rules" style="margin-top:12px"></ol>
+    <div class="slots" id="slots"></div>
+    <div class="blocks" id="blocks"></div>
+    <p class="note" id="stnote" aria-live="polite"></p>
+    <div class="ctl">
+      <button class="btn gho sm" id="stprev">← Sebelumnya</button>
+      <button class="btn pri sm" id="stnext">Terapkan aturan →</button>
+      <button class="btn gho sm" id="streset">Ulang</button>
+      <div class="dots" id="stdots"></div>
+    </div>
+  </div>
+
+  <div class="sub-h">Langkah baku</div>
+  <div class="card">
+    <ol class="rules" style="margin:0;gap:8px">
+      <li>Daftar semua objek dan kategori yang ditanyakan.</li>
+      <li>Buat kerangka: garis (urutan), tabel (jadwal), baris atau lingkaran (posisi).</li>
+      <li>Masukkan aturan <b>pasti</b> lebih dulu, misalnya "C hari Senin".</li>
+      <li>Catat aturan bersyarat di samping, terapkan setelah ada informasi baru.</li>
+      <li>Bila ada beberapa kemungkinan, tulis tiap kemungkinan sebagai kasus terpisah.</li>
+      <li>Untuk pertanyaan "jika … maka", gambar ulang dari kerangka dasar.</li>
+    </ol>
+  </div>
+
+  <div class="sub-h">Alat bantu per jenis soal</div>
+  <div class="tbl-wrap"><table>
+    <tr><th>Jenis</th><th>Alat bantu</th><th>Catatan</th></tr>
+    <tr><td>Urutan (tinggi, peringkat, antrean)</td><td>Garis lurus dengan tanda $&gt;$ dan $&lt;$</td><td>"Tepat di depan" berarti bersebelahan</td></tr>
+    <tr><td>Penjadwalan (hari, jam, ruang)</td><td>Tabel waktu $\times$ objek</td><td>Coret kemungkinan yang dilarang</td></tr>
+    <tr><td>Pengelompokan (tim)</td><td>Kotak per kelompok</td><td>Perhatikan batas jumlah anggota</td></tr>
+    <tr><td>Posisi melingkar atau berbaris</td><td>Lingkaran atau baris bernomor</td><td>Pada meja bundar, posisi pertama bebas</td></tr>
+    <tr><td>Jujur–bohong</td><td>Tabel kasus</td><td>Uji asumsi sampai ketemu kontradiksi</td></tr>
+  </table></div>
+
+  <div class="sub-h">Kata kunci yang menjebak <small>klik kartu untuk membalik</small></div>
+  <div class="flips" id="flips"></div>
+</section>
+
+<!-- KRITIS -->
+<section class="sec" id="kritis">
+  <span class="eyebrow">Penalaran kritis</span>
+  <h2>Bedah argumen, lalu nilai</h2>
+  <p class="lead">Soal menyajikan sebuah argumen pendek, lalu meminta Anda menilainya. Mulailah dengan memisahkan kesimpulan, premis, dan asumsi yang tidak tertulis.</p>
+
+  <div class="sub-h">Anatomi argumen <small>nyalakan atau matikan penanda</small></div>
+  <div class="card">
+    <div class="rolechips" id="rchips">
+      <button class="rc" data-r="P" aria-pressed="true"><i style="background:rgba(109,94,245,.6)"></i>Premis</button>
+      <button class="rc" data-r="K" aria-pressed="true"><i style="background:var(--pink)"></i>Kesimpulan</button>
+      <button class="rc" data-r="A" aria-pressed="true"><i style="background:var(--amber)"></i>Asumsi</button>
+    </div>
+    <p class="arg sP sK" id="arg"><span class="p">Setelah kota X melarang kendaraan pribadi masuk pusat kota selama enam bulan, kemacetan turun 30%.</span> <span class="k">Karena itu, larangan tersebut sebaiknya dipermanenkan.</span></p>
+    <div class="asm" id="asm"><b>Asumsi (tidak tertulis):</b> penurunan kemacetan disebabkan oleh larangan itu, bukan faktor lain, dan akan bertahan bila larangan dipermanenkan.</div>
+    <div class="note"><b>Penanda kata:</b> kesimpulan sering didahului "jadi", "karena itu", "sehingga"; premis oleh "karena", "sebab", "berdasarkan data"; asumsi tidak punya penanda dan harus dicari.</div>
+  </div>
+
+  <div class="sub-h">Jenis pertanyaan dan strateginya</div>
+  <div class="tbl-wrap"><table>
+    <tr><th>Pertanyaan</th><th>Strategi</th></tr>
+    <tr><td>Kesimpulan yang tepat</td><td>Pilih yang pasti mengikuti dari informasi, tanpa fakta baru</td></tr>
+    <tr><td>Asumsi</td><td>Uji negasi: bila kebalikan pilihan benar dan argumen runtuh, itu asumsinya</td></tr>
+    <tr><td>Menguatkan</td><td>Tutup celah premis–kesimpulan atau singkirkan penjelasan lain</td></tr>
+    <tr><td>Melemahkan</td><td>Tunjukkan penjelasan lain, sampel bias, atau hubungan terbalik</td></tr>
+    <tr><td>Kekurangan argumen</td><td>Cari lompatan: korelasi ke sebab, sebagian ke semua</td></tr>
+    <tr><td>Paralel argumen</td><td>Cocokkan bentuk logikanya, bukan topiknya</td></tr>
+  </table></div>
+
+  <div class="sub-h">Coba melemahkan argumen wali kota</div>
+  <div class="card" id="weak"></div>
+
+  <div class="sub-h">Tebak kesesatan berpikirnya <small>6 pernyataan</small></div>
+  <div class="meta"><span></span><span class="score" id="fscore">0 / 6 benar</span></div>
+  <div class="grid g2" id="fall"></div>
+
+  <div class="sub-h">Menyaring pilihan jawaban</div>
+  <ul class="tick card" style="margin:0">
+    <li>Buang pilihan yang membahas hal di luar topik argumen.</li>
+    <li>Waspadai pilihan yang terdengar benar tetapi tidak ada di teks (fakta baru).</li>
+    <li>Waspadai kata ekstrem ("selalu", "hanya", "tidak mungkin") kecuali teks memakainya.</li>
+    <li>Pada soal melemahkan, pilihan yang memutus hubungan premis–kesimpulan lebih kuat daripada yang hanya menyerang premis.</li>
+  </ul>
+</section>
+
+<!-- LATIHAN -->
+<section class="sec" id="latihan">
+  <span class="eyebrow">Latihan</span>
+  <h2>Kuis 8 soal</h2>
+  <p class="lead">Satu soal per layar, dengan pembahasan setelah menjawab. Urutan pilihan diacak setiap kali.</p>
+  <div class="card gb" id="quiz" style="margin-top:22px"></div>
+</section>
+
+<!-- STRATEGI -->
+<section class="sec" id="strategi">
+  <span class="eyebrow">Strategi dan rencana</span>
+  <h2>Atur waktu, lalu atur latihan</h2>
+
+  <div class="sub-h">Latih tempo 1 menit per soal</div>
+  <div class="card timer">
+    <div class="ring">
+      <svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D5EF5"/><stop offset="1" stop-color="#E0409F"/></linearGradient></defs>
+        <circle cx="60" cy="60" r="54" fill="none" stroke="#ECEDF8" stroke-width="10"/>
+        <circle id="rarc" cx="60" cy="60" r="54" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="0"/></svg>
+      <div class="num"><div><span id="tsec">60</span><small>detik</small></div></div>
+    </div>
+    <div>
+      <p style="font:700 1.2rem var(--f-display)">Soal <span id="tn">1</span> dari 30</p>
+      <p class="note tabnum">Total waktu <b id="ttot">00:00</b> dari 30:00</p>
+      <p class="note" id="tmsg">Tekan mulai. Jika satu soal melewati 1 menit, tandai dan lanjutkan, lalu kembali di akhir.</p>
+      <div class="ctl"><button class="btn pri sm" id="tgo">Mulai</button><button class="btn gho sm" id="tskip">Soal berikutnya</button><button class="btn gho sm" id="trst">Ulang</button></div>
+    </div>
+  </div>
+
+  <div class="sub-h">Strategi saat tes</div>
+  <ul class="tick card" style="margin:0">
+    <li>Targetkan sekitar 1 menit per soal. Soal analitik yang panjang boleh dilewati dan dikerjakan terakhir.</li>
+    <li>Baca pertanyaan lebih dulu, baru teks, agar tahu informasi yang dicari.</li>
+    <li>Tandai kata kunci: "jika", "hanya jika", "semua", "sebagian", "tidak ada", "paling".</li>
+    <li>Gunakan eliminasi: coret pilihan yang jelas salah, lalu bandingkan sisanya dengan teks.</li>
+    <li>Jangan mengosongkan jawaban. Isi tebakan terbaik sebelum waktu habis.</li>
+  </ul>
+
+  <div class="sub-h">Rencana latihan 4 minggu <small>centang untuk melacak, tersimpan di peramban ini</small></div>
+  <div class="card">
+    <div class="meta"><span id="planlab">0 dari 8 tugas</span><span class="score" id="planpct">0%</span></div>
+    <div class="prog" id="planbar"><i></i></div>
+  </div>
+  <div class="grid g2" id="plan" style="margin-top:16px"></div>
+
+  <div class="sub-h">Menganalisis kesalahan</div>
+  <div id="err"></div>
+</section>
+</main>
+
+<footer><div class="wrap">Format subtes (sekitar 30 soal, sekitar 30 menit) berasal dari catatan materi dan perlu dicocokkan dengan panduan resmi SNPMB/BPPP tahun berjalan. Jadwal dan jumlah soal pada rencana latihan adalah usulan yang dapat disesuaikan.</div></footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var h=function(t,c,html){var e=document.createElement(t);if(c)e.className=c;if(html!=null)e.innerHTML=html;return e};
+var V=function(b){return '<span class="v '+(b?'t':'f')+'" aria-label="'+(b?'Benar':'Salah')+'">'+(b?'B':'S')+'</span>'};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var imp=function(a,b){return !a||b};
+var mjq=Promise.resolve();
+function mj(el){if(window.MathJax&&window.MathJax.typesetPromise){mjq=mjq.then(function(){return window.MathJax.typesetPromise([el||document.body])}).catch(function(){})}}
+function ml(s){return s.replace(/\b([ABC])\b/g,function(_,x){return '$'+x+'$'})}
+function tex(s){return s.replace(/¬/g,'\\neg ').replace(/∧/g,'\\land ').replace(/∨/g,'\\lor ').replace(/↔/g,'\\leftrightarrow ').replace(/→/g,'\\to ').replace(/⊢/g,'\\vdash ')}
+
+/* ---------- nav: progress + spy ---------- */
+var bar=$('#bar');
+function onScroll(){var d=document.documentElement;var max=d.scrollHeight-window.innerHeight;bar.style.setProperty('--p',max>0?Math.min(1,window.scrollY/max):0)}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+var links=$$('#nav a');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){var on=a.getAttribute('href')==='#'+e.target.id;a.setAttribute('aria-current',on?'true':'false');if(on&&a.scrollIntoView){var n=$('#nav');n.scrollTo({left:a.offsetLeft-16,behavior:'smooth'})}})}})},{rootMargin:'-35% 0px -60% 0px'});
+  $$('main section').forEach(function(s){io.observe(s)});
+}
+
+/* ---------- hero teaser ---------- */
+var hp=true,hq=true;
+function hero(){
+  $('#hp').setAttribute('aria-pressed',hp);$('#hp').textContent=hp?'B':'S';
+  $('#hq').setAttribute('aria-pressed',hq);$('#hq').textContent=hq?'B':'S';
+  $('#hres').innerHTML=V(imp(hp,hq));
+  $('#hnote').innerHTML=(hp&&!hq)?'Inilah satu-satunya kasus saat "jika $p$ maka $q$" salah: $p$ benar, tetapi $q$ salah.':'Nilainya benar. Implikasi hanya salah bila $p$ benar dan $q$ salah.';mj($('.teaser'));
+}
+$('#hp').onclick=function(){hp=!hp;hero()};$('#hq').onclick=function(){hq=!hq;hero()};hero();
+
+/* ---------- skills ---------- */
+var SK=[
+ {g:'<svg viewBox="0 0 28 28" aria-hidden="true"><text x="5" y="14.5" font-family="STIX Two Math,Cambria Math,Times New Roman,serif" font-style="italic" font-size="13" fill="#fff" text-anchor="middle" dominant-baseline="central">p</text><text x="23" y="14.5" font-family="STIX Two Math,Cambria Math,Times New Roman,serif" font-style="italic" font-size="13" fill="#fff" text-anchor="middle" dominant-baseline="central">q</text><path d="M10.5 14H17.5M14.8 11L17.8 14L14.8 17" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>',n:'Logika proposisi',u:'Kebenaran pernyataan majemuk, ekuivalensi, ingkaran',b:'Pernyataan "jika … maka …", "atau", "dan"',to:'#logika'},
+ {g:'<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="8.5" r="2.4" fill="#fff"/><circle cx="7.5" cy="19.5" r="2.4" fill="#fff"/><circle cx="20.5" cy="19.5" r="2.4" fill="#fff"/></svg>',n:'Penalaran deduktif',u:'Menarik kesimpulan pasti dari premis',b:'Silogisme, "semua / sebagian / tidak ada"',to:'#deduktif'},
+ {g:'<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="5.5" cy="14" r="2" fill="#fff"/><circle cx="12.5" cy="14" r="3" fill="#fff"/><circle cx="21.5" cy="14" r="4.5" fill="#fff"/></svg>',n:'Penalaran induktif',u:'Menarik kesimpulan paling mungkin dari fakta',b:'Analogi, pola, generalisasi, sebab-akibat',to:'#induktif'},
+ {g:'<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="5" height="5" rx="1.2" fill="#fff"/><rect x="12" y="4" width="5" height="5" rx="1.2" fill="#fff"/><rect x="20" y="4" width="5" height="5" rx="1.2" fill="#fff"/><rect x="4" y="12" width="5" height="5" rx="1.2" fill="#fff"/><rect x="12" y="12" width="5" height="5" rx="1.2" fill="#fff"/><rect x="20" y="12" width="5" height="5" rx="1.2" fill="#fff"/><rect x="4" y="20" width="5" height="5" rx="1.2" fill="#fff"/><rect x="12" y="20" width="5" height="5" rx="1.2" fill="#fff"/><rect x="20" y="20" width="5" height="5" rx="1.2" fill="#fff"/></svg>',n:'Penalaran analitik',u:'Menyusun informasi yang saling terkait',b:'Urutan, jadwal, posisi duduk, pengelompokan',to:'#analitik'},
+ {g:'<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5.5 10a3.6 3.6 0 0 1 7 1.1c0 2.3-3.5 2.9-3.5 5.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="21.2" r="1.5" fill="#fff"/><path d="M20.5 6.5V16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20.5" cy="21.2" r="1.5" fill="#fff"/></svg>',n:'Penalaran kritis',u:'Menilai argumen',b:'Asumsi, penguat, pelemah, kesimpulan',to:'#kritis'}
+];
+var skBox=$('#skills');
+SK.forEach(function(s,i){
+  var b=h('button','sk','<span class="g">'+s.g+'</span><b>'+s.n+'</b>');b.type='button';b.setAttribute('aria-pressed',i===0);
+  b.onclick=function(){showSk(i)};skBox.appendChild(b);
+});
+function showSk(i){
+  $$('.sk').forEach(function(b,j){b.setAttribute('aria-pressed',i===j)});
+  var s=SK[i];
+  $('#skpanel').innerHTML='<h3 style="margin-bottom:14px">'+s.n+'</h3><dl><div><dt>Yang diuji</dt><dd>'+s.u+'</dd></div><div><dt>Bentuk soal khas</dt><dd>'+s.b+'</dd></div></dl><a class="btn pri sm go" href="'+s.to+'">Pelajari bagian ini →</a>';
+}
+showSk(0);
+
+/* ---------- truth table ---------- */
+var P=true,Q=true;
+var COLS=[['¬p',function(p,q){return !p}],['p ∧ q',function(p,q){return p&&q}],['p ∨ q',function(p,q){return p||q}],['p → q',function(p,q){return imp(p,q)}],['p ↔ q',function(p,q){return p===q}]];
+var ROWS=[[true,true],[true,false],[false,true],[false,false]];
+(function(){
+  var t=$('#ttab');
+  var s='<tr><th>$p$</th><th>$q$</th>'+COLS.map(function(c){return '<th>$'+tex(c[0])+'$</th>'}).join('')+'</tr>';
+  ROWS.forEach(function(r,i){s+='<tr class="clk" tabindex="0" role="button" data-i="'+i+'" aria-label="Pilih baris p='+(r[0]?'B':'S')+', q='+(r[1]?'B':'S')+'"><td>'+V(r[0])+'</td><td>'+V(r[1])+'</td>'+COLS.map(function(c){return '<td>'+V(c[1](r[0],r[1]))+'</td>'}).join('')+'</tr>'});
+  t.innerHTML=s;
+  $$('tr.clk',t).forEach(function(tr){
+    var go=function(){var r=ROWS[+tr.dataset.i];P=r[0];Q=r[1];draw()};
+    tr.onclick=go;tr.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
+  });
+})();
+function draw(){
+  $('#tp').setAttribute('aria-pressed',P);$('#tp').textContent=P?'B':'S';
+  $('#tq').setAttribute('aria-pressed',Q);$('#tq').textContent=Q?'B':'S';
+  $('#tiles').innerHTML=COLS.map(function(c){return '<div class="tile"><span>$'+tex(c[0])+'$</span>'+V(c[1](P,Q))+'</div>'}).join('');
+  $('#tnote').innerHTML=(P&&!Q)?'$p \\to q$ salah: ini satu-satunya kondisi saat implikasi bernilai salah.':'$p \\to q$ benar. Implikasi hanya salah bila $p$ benar dan $q$ salah.';mj($('#tiles'));mj($('#tnote'));
+  $$('#ttab tr.clk').forEach(function(tr){var r=ROWS[+tr.dataset.i];tr.classList.toggle('row-active',r[0]===P&&r[1]===Q)});
+}
+$('#tp').onclick=function(){P=!P;draw()};$('#tq').onclick=function(){Q=!Q;draw()};draw();
+
+/* ---------- equivalence ---------- */
+var EQ=[
+ {l:'p → q',r:'¬q → ¬p',n:'Kontraposisi',fl:function(p,q){return imp(p,q)},fr:function(p,q){return imp(!q,!p)}},
+ {l:'p → q',r:'¬p ∨ q',n:'Bentuk disjungsi',fl:function(p,q){return imp(p,q)},fr:function(p,q){return !p||q}},
+ {l:'¬(p ∧ q)',r:'¬p ∨ ¬q',n:'De Morgan',fl:function(p,q){return !(p&&q)},fr:function(p,q){return !p||!q}},
+ {l:'¬(p ∨ q)',r:'¬p ∧ ¬q',n:'De Morgan',fl:function(p,q){return !(p||q)},fr:function(p,q){return !p&&!q}},
+ {l:'¬(p → q)',r:'p ∧ ¬q',n:'Ingkaran implikasi',fl:function(p,q){return !imp(p,q)},fr:function(p,q){return p&&!q}},
+ {l:'p ↔ q',r:'(p → q) ∧ (q → p)',n:'Biimplikasi',fl:function(p,q){return p===q},fr:function(p,q){return imp(p,q)&&imp(q,p)}},
+ {l:'p → q',r:'q → p',n:'Konvers',fl:function(p,q){return imp(p,q)},fr:function(p,q){return imp(q,p)}},
+ {l:'p → q',r:'¬p → ¬q',n:'Invers',fl:function(p,q){return imp(p,q)},fr:function(p,q){return imp(!p,!q)}}
+];
+var es=$('#eqsel');
+EQ.forEach(function(e,i){var o=document.createElement('option');o.value=i;o.textContent=e.l+'  vs  '+e.r+'  ('+e.n+')';es.appendChild(o)});
+function eq(){
+  var e=EQ[+es.value],same=true,s='<tr><th>$p$</th><th>$q$</th><th>$'+tex(e.l)+'$</th><th>$'+tex(e.r)+'$</th></tr>';
+  ROWS.forEach(function(r){var a=e.fl(r[0],r[1]),b=e.fr(r[0],r[1]);if(a!==b)same=false;s+='<tr'+(a!==b?' class="rowx"':'')+'><td>'+V(r[0])+'</td><td>'+V(r[1])+'</td><td>'+V(a)+'</td><td>'+V(b)+'</td></tr>'});
+  $('#eqtab').innerHTML=s;
+  $('#eqv').innerHTML=same?'<div class="verdict ok">✓ Ekuivalen: kedua kolom sama di semua baris</div>':'<div class="verdict no">✗ Tidak ekuivalen: kolom berbeda pada baris yang ditandai merah</div>';
+}
+es.onchange=function(){eq();mj($('#eqtab'));mj($('#eqv'))};eq();
+
+/* ---------- argument validity ---------- */
+var AR=[
+ {n:'Modus ponens',v:['p','q'],pr:[['p → q',function(v){return imp(v.p,v.q)}],['p',function(v){return v.p}]],c:['q',function(v){return v.q}]},
+ {n:'Modus tollens',v:['p','q'],pr:[['p → q',function(v){return imp(v.p,v.q)}],['¬q',function(v){return !v.q}]],c:['¬p',function(v){return !v.p}]},
+ {n:'Silogisme hipotetis',v:['p','q','r'],pr:[['p → q',function(v){return imp(v.p,v.q)}],['q → r',function(v){return imp(v.q,v.r)}]],c:['p → r',function(v){return imp(v.p,v.r)}]},
+ {n:'Silogisme disjungtif',v:['p','q'],pr:[['p ∨ q',function(v){return v.p||v.q}],['¬p',function(v){return !v.p}]],c:['q',function(v){return v.q}]},
+ {n:'Menegaskan konsekuen',v:['p','q'],pr:[['p → q',function(v){return imp(v.p,v.q)}],['q',function(v){return v.q}]],c:['p',function(v){return v.p}]},
+ {n:'Menyangkal anteseden',v:['p','q'],pr:[['p → q',function(v){return imp(v.p,v.q)}],['¬p',function(v){return !v.p}]],c:['¬q',function(v){return !v.q}]}
+];
+var as=$('#argsel');
+AR.forEach(function(a,i){var o=document.createElement('option');o.value=i;o.textContent=a.n+'  ('+a.pr.map(function(p){return p[0]}).join(' ; ')+'  ⊢  '+a.c[0]+')';as.appendChild(o)});
+function arg(){
+  var a=AR[+as.value],n=a.v.length,rows=Math.pow(2,n),bad=[],
+  s='<tr>'+a.v.map(function(x){return '<th>$'+x+'$</th>'}).join('')+a.pr.map(function(p){return '<th>$'+tex(p[0])+'$</th>'}).join('')+'<th>$\\vdash '+tex(a.c[0])+'$</th></tr>';
+  for(var i=0;i<rows;i++){
+    var v={};a.v.forEach(function(x,k){v[x]=!((i>>(n-1-k))&1)});
+    var ps=a.pr.map(function(p){return p[1](v)}),all=ps.every(Boolean),c=a.c[1](v),ce=all&&!c;
+    if(ce)bad.push(a.v.map(function(x){return '$'+x+'$ = '+(v[x]?'B':'S')}).join(', '));
+    s+='<tr class="'+(ce?'rowx':(all?'rowp':''))+'">'+a.v.map(function(x){return '<td>'+V(v[x])+'</td>'}).join('')+ps.map(function(x){return '<td>'+V(x)+'</td>'}).join('')+'<td>'+V(c)+'</td></tr>';
+  }
+  $('#argtab').innerHTML=s;
+  $('#argv').innerHTML=bad.length?'<div class="verdict no">✗ Tidak sah</div><p class="note">Contoh penyangkal: '+bad.join(' | ')+'. Semua premis benar, tetapi kesimpulan salah.</p>':'<div class="verdict ok">✓ Sah</div><p class="note">Pada setiap baris saat semua premis benar, kesimpulan ikut benar. Tidak ada contoh penyangkal.</p>';
+}
+as.onchange=function(){arg();mj($('#argtab'));mj($('#argv'))};arg();
+
+/* ---------- quantifier negation ---------- */
+var QN=[
+ {k:'Semua',s:'Semua siswa kelas X lulus ujian.',n:'Ada siswa kelas X yang tidak lulus ujian.',t:'Jebakan: bukan "semua siswa tidak lulus". Itu terlalu kuat. Cukup satu yang tidak lulus untuk menyangkal "semua".'},
+ {k:'Ada',s:'Ada siswa yang gemar fisika.',n:'Tidak ada siswa yang gemar fisika (semua siswa tidak gemar fisika).',t:'Untuk menyangkal "ada", Anda harus menyangkal untuk setiap anggotanya.'},
+ {k:'Tidak ada',s:'Tidak ada kucing yang burung.',n:'Ada kucing yang burung.',t:'Ingkaran "tidak ada A yang B" adalah "ada A yang B".'}
+];
+var qseg=$('#qseg');
+QN.forEach(function(q,i){var b=h('button',null,q.k);b.type='button';b.setAttribute('aria-pressed',i===0);b.onclick=function(){setQ(i)};qseg.appendChild(b)});
+var QF=['\\neg\\,\\forall x\\,(A(x)\\to B(x))\\equiv\\exists x\\,(A(x)\\land\\neg B(x))','\\neg\\,\\exists x\\,(A(x)\\land B(x))\\equiv\\forall x\\,(A(x)\\to\\neg B(x))','\\neg\\,\\forall x\\,(A(x)\\to\\neg B(x))\\equiv\\exists x\\,(A(x)\\land B(x))'];
+function setQ(i){$$('button',qseg).forEach(function(b,j){b.setAttribute('aria-pressed',i===j)});$('#qs').textContent=QN[i].s;$('#qn').textContent=QN[i].n;$('#qt').textContent=QN[i].t;$('#qf').innerHTML='$$'+QF[i]+'$$';mj($('#qf'))}
+setQ(0);
+
+/* ---------- categorical mini venn ---------- */
+function venn(t){
+  var A='fill="rgba(109,94,245,.2)" stroke="#6D5EF5" stroke-width="2"',B='fill="rgba(214,51,143,.16)" stroke="#D6338F" stroke-width="2"',
+  T='font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" fill="#15162E" text-anchor="middle" dominant-baseline="central"',s='';
+  function L(x,y,c){return '<text x="'+x+'" y="'+y+'" '+T+'>'+c+'</text>'}
+  function X(x,y){return '<path d="M'+(x-5)+' '+(y-5)+'L'+(x+5)+' '+(y+5)+'M'+(x-5)+' '+(y+5)+'L'+(x+5)+' '+(y-5)+'" stroke="#15162E" stroke-width="2.6" stroke-linecap="round" fill="none"/>'}
+  /* semua A adalah B: A di dalam B, tidak menyentuh */
+  if(t==='all')s='<circle cx="60" cy="45" r="38" '+B+'/><circle cx="50" cy="45" r="18" '+A+'/>'+L(50,45,'A')+L(83,45,'B');
+  /* tidak ada A yang B: terpisah */
+  if(t==='none')s='<circle cx="32" cy="45" r="25" '+A+'/><circle cx="88" cy="45" r="25" '+B+'/>'+L(32,45,'A')+L(88,45,'B');
+  /* sebagian A adalah B: x di irisan (pusat lensa) */
+  if(t==='some')s='<circle cx="42" cy="45" r="28" '+A+'/><circle cx="78" cy="45" r="28" '+B+'/>'+L(29,45,'A')+L(91,45,'B')+X(60,45);
+  /* sebagian A bukan B: x di bagian A saja */
+  if(t==='somenot')s='<circle cx="42" cy="45" r="28" '+A+'/><circle cx="78" cy="45" r="28" '+B+'/>'+L(42,8,'A')+L(78,8,'B')+X(29,45);
+  return '<svg viewBox="0 0 120 90" role="img" aria-hidden="true">'+s+'</svg>';
+}
+var CT=[['all','Semua $A$ adalah $B$','Semua guru adalah sarjana','$A \\subseteq B$'],['none','Tidak ada $A$ yang $B$','Tidak ada kucing yang burung','$A \\cap B = \\varnothing$'],['some','Sebagian $A$ adalah $B$','Sebagian siswa gemar fisika','$A \\cap B \\neq \\varnothing$'],['somenot','Sebagian $A$ bukan $B$','Sebagian siswa bukan atlet','$A \\not\\subseteq B$']];
+$('#cats').innerHTML=CT.map(function(c){return '<div class="cat">'+venn(c[0])+'<b>'+c[1]+'</b><span>'+c[2]+'</span><span class="cd">'+c[3]+'</span></div>'}).join('');
+
+/* ---------- syllogism checker ---------- */
+var SY=[
+ {t:'Semua A adalah B; semua B adalah C.',c:'Semua A adalah C.',ok:true,w:'A berada di dalam B dan B di dalam C, jadi A di dalam C.'},
+ {t:'Semua A adalah B; tidak ada B yang C.',c:'Tidak ada A yang C.',ok:true,w:'A di dalam B, sedangkan B terpisah dari C, sehingga A juga terpisah dari C.'},
+ {t:'Semua A adalah B; sebagian C adalah A.',c:'Sebagian C adalah B.',ok:true,w:'Bagian C yang berada di A otomatis berada di B.'},
+ {t:'Sebagian A adalah B; semua B adalah C.',c:'Sebagian A adalah C.',ok:true,w:'Anggota A yang juga B pasti ada di C.'},
+ {t:'Semua A adalah B; semua C adalah B.',c:'Semua A adalah C.',ok:false,w:'A dan C sama-sama di dalam B, tetapi bisa terpisah atau beririsan. Hubungan A dan C tidak ditentukan.'},
+ {t:'Sebagian A adalah B; sebagian B adalah C.',c:'Sebagian A adalah C.',ok:false,w:'Bagian B yang beririsan dengan A bisa berbeda dari bagian B yang beririsan dengan C.'},
+ {t:'Semua A adalah B.',c:'Semua B adalah A.',ok:false,w:'Arah tidak boleh dibalik. B bisa lebih luas daripada A.'}
+];
+var syN=0,syOk=0,syBox=$('#syl');
+SY.forEach(function(s,i){
+  var d=h('div','sy','<div class="t">'+ml(s.t)+'<em>$\\therefore$ '+ml(s.c)+'</em></div><div class="bt"><button class="btn gho sm" data-a="1">Sah</button><button class="btn gho sm" data-a="0">Tidak sah</button></div><div class="why" hidden></div>');
+  $$('button',d).forEach(function(b){b.onclick=function(){
+    var ans=b.dataset.a==='1',good=ans===s.ok;syN++;if(good)syOk++;
+    d.classList.add('done',good?'ok':'bad');$$('button',d).forEach(function(x){x.disabled=true});
+    var w=$('.why',d);w.hidden=false;w.innerHTML='<b>'+(good?'Tepat.':'Kurang tepat.')+'</b> Ini '+(s.ok?'<b>sah</b>':'<b>tidak sah</b>')+'. '+ml(s.w);mj(d);
+    $('#sylscore').textContent=syOk+' / '+SY.length+' benar';
+    $('#sylmeta').textContent=syN<SY.length?(SY.length-syN)+' belum dijawab':'Selesai dijawab semua';
+  }});
+  syBox.appendChild(d);
+});
+$('#sylmeta').textContent=SY.length+' belum dijawab';
+
+/* ---------- venn demo ---------- */
+var VD={1:['✗ Pada gambar ini kesimpulan salah','Dokter dan peneliti tidak beririsan, padahal kedua premis tetap terpenuhi: peneliti beririsan dengan lulusan kedokteran. Satu gambar seperti ini sudah cukup untuk menyatakan kesimpulan tidak sah.',false],2:['✓ Pada gambar ini kesimpulan benar','Peneliti beririsan dengan dokter. Tetapi kesimpulan sah hanya bila benar pada setiap gambar yang mungkin. Karena Gambar 1 menolaknya, kesimpulan tidak dapat ditarik.',true]};
+function vd(k){
+  $$('#vseg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===String(k))});
+  $('#pc').style.transform=k===1?'translateX(0px)':'translateX(-60px)';$('#pl').style.transform=k===1?'translateX(0px)':'translateX(-45px)';$('#dl').style.transform=k===1?'translateX(0px)':'translateX(-15px)';
+  var d=VD[k],v=$('#vv');v.className='verdict '+(d[2]?'ok':'no');v.textContent=d[0];$('#vn').textContent=d[1];
+}
+$$('#vseg button').forEach(function(b){b.onclick=function(){vd(+b.dataset.v)}});vd(1);
+
+/* ---------- pattern trainer ---------- */
+var SQ=[
+ {s:[3,7,11,15],a:19,t:'Aritmetika',w:'Selisih tetap $+4$, jadi $15 + 4 = 19$.',d:1},
+ {s:[2,6,18,54],a:162,t:'Geometri',w:'Rasio tetap $\\times 3$, jadi $54 \\times 3 = 162$.',d:0},
+ {s:[1,2,4,7,11],a:16,t:'Selisih bertingkat',w:'Selisihnya $1, 2, 3, 4$, lalu $5$. Jadi $11 + 5 = 16$.',d:1},
+ {s:[1,4,9,16],a:25,t:'Bilangan kuadrat',w:'$1^2, 2^2, 3^2, 4^2$, lalu $5^2 = 25$.',d:0},
+ {s:[1,1,2,3,5,8],a:13,t:'Fibonacci',w:'Setiap suku adalah jumlah dua suku sebelumnya: $5 + 8 = 13$.',d:0},
+ {s:[2,5,4,8,6,11],a:8,t:'Dua barisan selang-seling',w:'Suku ganjil: $2, 4, 6$, lalu $8$ ($+2$). Suku genap: $5, 8, 11$ ($+3$). Suku ke-7 adalah suku ganjil, yaitu $8$.',d:0},
+ {s:[2,3,5,9,17],a:33,t:'Selisih berlipat dua',w:'Selisihnya $1, 2, 4, 8$, lalu $16$. Jadi $17 + 16 = 33$.',d:1},
+ {s:[2,4,8,14,22],a:32,t:'Selisih bertingkat',w:'Selisihnya $2, 4, 6, 8$, lalu $10$. Jadi $22 + 10 = 32$.',d:1}
+];
+var pi=0,pok=0,pdone=false,pbox=$('#pat');
+function pat(){
+  var q=SQ[pi];pdone=false;
+  var full=q.s.concat([q.a]);
+  var chips=q.s.map(function(n){return '<div class="nchip">'+n+'</div>'}).join('')+'<div class="nchip q" id="pq">?</div>';
+  pbox.innerHTML='<div class="meta"><span>Soal '+(pi+1)+' dari '+SQ.length+'</span><span class="score">'+pok+' benar</span></div><div class="prog" style="--w:'+(pi/SQ.length*100)+'%;margin-bottom:18px"><i></i></div><div class="chips">'+chips+'</div><div class="chips" id="pd" style="margin-top:10px" hidden></div><div class="ans"><input id="pin" type="number" inputmode="numeric" placeholder="Suku berikutnya" aria-label="Jawaban"><button class="btn pri sm" id="pchk">Cek</button><button class="btn gho sm" id="phint">Petunjuk</button></div><div id="pfb"></div>';
+  var inp=$('#pin');inp.focus({preventScroll:true});mj(pbox);
+  inp.onkeydown=function(e){if(e.key==='Enter')chk()};
+  $('#pchk').onclick=chk;
+  $('#phint').onclick=function(){if(!pdone)$('#pfb').innerHTML='<div class="fb">Petunjuk: coba hitung <b>'+(q.t==='Dua barisan selang-seling'?'suku ganjil dan genap secara terpisah':(q.d?'selisih antarsuku':'rasio atau pola khusus (kuadrat, jumlah dua suku)'))+'</b>.</div>'};
+  function chk(){
+    if(pdone)return;var v=inp.value.trim();if(v==='')return;pdone=true;
+    var good=Number(v)===q.a;if(good)pok++;
+    $('#pq').textContent=q.a;$('#pq').style.background=good?'var(--good)':'var(--bad)';
+    if(q.d){var ds=[];for(var i=1;i<full.length;i++)ds.push(full[i]-full[i-1]);var pd=$('#pd');pd.hidden=false;pd.innerHTML='<span class="note" style="margin:0">Selisih:</span>'+ds.map(function(x){return '<div class="nchip dl">+'+x+'</div>'}).join('')}
+    inp.disabled=true;$('#pchk').disabled=true;$('#phint').disabled=true;
+    $('#pfb').innerHTML='<div class="fb '+(good?'ok':'no')+'"><b>'+(good?'Tepat.':'Jawabannya '+q.a+'.')+'</b> Pola: '+q.t+'. '+q.w+'</div><div class="ctl"><button class="btn pri sm" id="pnx">'+(pi<SQ.length-1?'Soal berikutnya →':'Lihat hasil')+'</button></div>';
+    mj(pbox);$('#pnx').onclick=function(){if(pi<SQ.length-1){pi++;pat()}else{pbox.innerHTML='<div class="center"><div class="res-ring" style="--s:'+(pok/SQ.length*100)+'"><div>'+pok+'/'+SQ.length+'</div></div><p><b>Latihan pola selesai.</b></p><div class="ctl" style="justify-content:center"><button class="btn pri sm" id="prs">Ulangi</button></div></div>';$('#prs').onclick=function(){pi=0;pok=0;pat()}}};
+  }
+}
+pat();
+
+/* ---------- generic MCQ ---------- */
+function mcq(q,cb){
+  var box=h('div','mcq'),done=false;
+  box.appendChild(h('p','mq-q',q.q));
+  var wrap=h('div','opts'),fb=h('div');
+  shuffle(q.o).forEach(function(o,i){
+    var b=h('button','opt','<span class="key">'+'ABCDEF'[i]+'</span><span>'+o.t+'</span>');b.type='button';
+    b.onclick=function(){
+      if(done)return;done=true;
+      $$('.opt',wrap).forEach(function(x){x.disabled=true});
+      b.classList.add(o.ok?'ok':'bad');
+      if(!o.ok){var idx=q.o.indexOf(o);$$('.opt',wrap).forEach(function(x){if(x._ok)x.classList.add('ok')})}
+      fb.innerHTML='<div class="fb '+(o.ok?'ok':'no')+'"><b>'+(o.ok?'Tepat.':'Belum tepat.')+'</b> '+(o.w?o.w+' ':'')+(q.e||'')+'</div>';
+      mj(box);if(cb)cb(o.ok);
+    };
+    b._ok=o.ok;wrap.appendChild(b);
+  });
+  box.appendChild(wrap);box.appendChild(fb);return box;
+}
+
+/* ---------- analogi ---------- */
+var AN=[
+ {q:'<b>pena : menulis = pisau : …</b>',e:'Hubungannya alat–fungsi. Fungsi pisau adalah memotong.',o:[{t:'memotong',ok:true},{t:'tajam',w:'Sifat, bukan fungsi.'},{t:'dapur',w:'Tempat, bukan fungsi.'},{t:'baja',w:'Bahan, bukan fungsi.'}]},
+ {q:'<b>dokter : rumah sakit = guru : …</b>',e:'Hubungannya profesi–tempat bekerja.',o:[{t:'sekolah',ok:true},{t:'murid',w:'Objek yang dilayani, bukan tempat.'},{t:'buku',w:'Alat, bukan tempat.'},{t:'mengajar',w:'Kegiatan, bukan tempat.'}]},
+ {q:'<b>api : panas = es : …</b>',e:'Hubungannya benda–sifat khas. Sifat khas es adalah dingin.',o:[{t:'dingin',ok:true},{t:'kulkas',w:'Tempat penyimpanan.'},{t:'minuman',w:'Kegunaan, bukan sifat.'},{t:'mencair',w:'Proses, bukan sifat.'}]}
+];
+var anaBox=$('#ana');AN.forEach(function(q){var c=h('div','card');c.appendChild(mcq(q));anaBox.appendChild(c)});
+
+/* ---------- queue solver ---------- */
+var ST=[
+ {r:-1,slots:['','','','',''],bl:[],n:'Ada lima orang dan lima posisi. Posisi 1 adalah paling depan. Terapkan aturan satu per satu.'},
+ {r:0,slots:['S','','','',''],bl:[],n:'S berada paling depan, jadi S mengisi posisi 1.'},
+ {r:1,slots:['S','','','',''],bl:[['T','P']],n:'T tepat di depan P berarti T dan P bersebelahan, T di kiri. Anggap sebagai satu blok.'},
+ {r:2,slots:['S','','','',''],bl:[['T','P'],['Q','R']],n:'R tepat di belakang Q berarti Q dan R bersebelahan, Q di kiri. Itu blok kedua.'},
+ {r:3,slots:['S','T','P','Q','R'],bl:[['T','P'],['Q','R']],n:'P di depan Q, jadi blok T–P harus berada sebelum blok Q–R. Antrean: S, T, P, Q, R. Posisi ketiga adalah P.',hit:2}
+];
+var RL=['S berada paling depan.','T tepat di depan P.','R tepat di belakang Q.','P berada di depan Q.'];
+var si=0;
+$('#rules').innerHTML=RL.map(function(r){return '<li>'+r+'</li>'}).join('');
+$('#stdots').innerHTML=ST.map(function(){return '<i></i>'}).join('');
+function stp(){
+  var s=ST[si];
+  $$('#rules li').forEach(function(l,i){l.classList.toggle('cur',i===s.r)});
+  $('#slots').innerHTML=s.slots.map(function(x,i){return '<div class="slot'+(x?' fill':'')+(s.hit===i?' hit':'')+'"><small>'+(i+1)+'</small>'+(x||'')+'</div>'}).join('');
+  $('#blocks').innerHTML=s.bl.map(function(b){return '<div class="blk">'+b.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'}).join('');
+  $('#stnote').textContent=s.n;
+  $$('#stdots i').forEach(function(d,i){d.classList.toggle('on',i<=si)});
+  $('#stprev').disabled=si===0;$('#stnext').disabled=si===ST.length-1;
+  $('#stnext').textContent=si===ST.length-2?'Selesaikan →':'Terapkan aturan →';
+}
+$('#stprev').onclick=function(){if(si>0){si--;stp()}};$('#stnext').onclick=function(){if(si<ST.length-1){si++;stp()}};$('#streset').onclick=function(){si=0;stp()};stp();
+
+/* ---------- flip cards ---------- */
+var KW=[['Tepat di sebelah','Langsung bersebelahan, bisa di kiri atau kanan.'],['Di antara $A$ dan $B$','Berada di tengah-tengah, tidak harus bersebelahan.'],['Paling sedikit dua','Dua atau lebih ($\\geq 2$).'],['Paling banyak dua','Nol sampai dua ($\\leq 2$).'],['$A$ atau $B$','Salah satu atau keduanya, kecuali ada kata "tetapi tidak keduanya".'],['Hanya jika','Syarat perlu: "$q$ hanya jika $p$" berarti $q \\to p$.']];
+var fl=$('#flips');
+KW.forEach(function(k){var b=h('button','flip','<b>'+k[0]+'</b><small>Klik untuk arti</small>');b.type='button';b.setAttribute('aria-pressed','false');
+  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.innerHTML=on?'<b>'+k[1]+'</b><small>'+k[0]+'</small>':'<b>'+k[0]+'</b><small>Klik untuk arti</small>';mj(b)};fl.appendChild(b)});
+
+/* ---------- argument anatomy ---------- */
+var rs={P:true,K:true,A:true};
+$$('#rchips .rc').forEach(function(b){b.onclick=function(){var r=b.dataset.r;rs[r]=!rs[r];b.setAttribute('aria-pressed',rs[r]);
+  $('#arg').classList.toggle('s'+r,rs[r]);if(r==='A')$('#asm').hidden=!rs[r]}});
+
+/* ---------- weaken ---------- */
+$('#weak').appendChild(mcq({q:'Kota X melarang kendaraan pribadi masuk pusat kota selama enam bulan, dan kemacetan turun 30%. Wali kota menyimpulkan larangan sebaiknya dipermanenkan. <b>Informasi mana yang paling melemahkan kesimpulan itu?</b>',e:'Pelemah terbaik menyerang hubungan sebab-akibat antara larangan dan penurunan kemacetan.',o:[
+ {t:'Enam bulan tersebut bertepatan dengan libur panjang dan banyak warga meninggalkan kota.',ok:true,w:'Ini penjelasan lain atas turunnya kemacetan, sehingga bukti wali kota melemah.'},
+ {t:'Biaya pelaksanaan larangan tergolong besar.',w:'Menyentuh biaya, bukan hubungan sebab-akibatnya.'},
+ {t:'Kota Y yang menerapkan larangan serupa juga mengalami penurunan kemacetan.',w:'Ini justru menguatkan.'},
+ {t:'Sebagian warga mengeluhkan larangan tersebut.',w:'Soal keluhan tidak mengubah apakah larangan menurunkan kemacetan.'}]}));
+
+/* ---------- fallacy game ---------- */
+var FN=['Generalisasi tergesa-gesa','Post hoc','Ad hominem','Dilema palsu','Appeal to popularity','Menegaskan konsekuen'];
+var FQ=[
+ ['"Dua siswa kelas itu menyontek, jadi seluruh siswa kelas itu tidak jujur."',0,'Sampel kecil dipakai untuk menyimpulkan semuanya.'],
+ ['"Setelah minum jamu, saya sembuh. Jadi jamu yang menyembuhkan saya."',1,'Urutan waktu dianggap sebagai sebab.'],
+ ['"Usulnya tidak layak didengar karena ia tidak lulus kuliah."',2,'Yang diserang orangnya, bukan isi usulannya.'],
+ ['"Kamu setuju sepenuhnya dengan kebijakan ini, atau kamu menentangnya."',3,'Hanya dua pilihan disajikan padahal ada pilihan di antaranya.'],
+ ['"Jutaan orang memakai produk ini, jadi pasti yang terbaik."',4,'Banyaknya pengguna dianggap bukti kualitas.'],
+ ['"Jika hujan, jalan basah. Jalan basah, jadi hujan."',5,'Dari $p \\to q$ dan $q$, tidak sah menyimpulkan $p$. Jalan bisa basah karena hal lain.']
+];
+var fOk=0,fN=0;
+FQ.forEach(function(f,i){
+  var others=shuffle(FN.map(function(_,k){return k}).filter(function(k){return k!==f[1]})).slice(0,3);
+  var opts=[f[1]].concat(others).map(function(k){return {t:FN[k],ok:k===f[1]}});
+  var c=h('div','card');
+  c.appendChild(mcq({q:f[0],e:f[2],o:opts},function(ok){fN++;if(ok)fOk++;$('#fscore').textContent=fOk+' / '+FQ.length+' benar'}));
+  $('#fall').appendChild(c);
+});
+
+/* ---------- quiz ---------- */
+var QZ=[
+ {q:'Premis 1: Jika hari hujan, maka upacara dibatalkan. Premis 2: Upacara tidak dibatalkan. <b>Kesimpulan yang sah adalah …</b>',e:'Misalkan $p$ = hari hujan, $q$ = upacara dibatalkan. Dari $p \\to q$ dan $\\neg q$, modus tollens memberi $\\neg p$.',o:[{t:'Hari tidak hujan',ok:true},{t:'Hari hujan',w:'Bertentangan dengan hasil modus tollens.'},{t:'Upacara dibatalkan',w:'Bertentangan dengan premis 2.'},{t:'Tidak ada kesimpulan yang sah',w:'Ada: modus tollens berlaku.'}]},
+ {q:'<b>Ingkaran</b> dari "Semua siswa kelas X lulus ujian" adalah …',e:'Ingkaran "semua" adalah "ada yang tidak".',o:[{t:'Ada siswa kelas X yang tidak lulus ujian',ok:true},{t:'Semua siswa kelas X tidak lulus ujian',w:'Terlalu kuat.'},{t:'Tidak ada siswa kelas X yang lulus ujian',w:'Sama kuatnya dengan pilihan sebelumnya, terlalu kuat.'},{t:'Ada siswa kelas X yang lulus ujian',w:'Ini tidak menyangkal pernyataan awal.'}]},
+ {q:'Semua dokter adalah lulusan fakultas kedokteran. Sebagian lulusan fakultas kedokteran menjadi peneliti. <b>Apakah "sebagian dokter adalah peneliti" dapat disimpulkan?</b>',e:'Peneliti bisa beririsan hanya dengan lulusan yang bukan dokter. Satu gambar seperti itu cukup untuk menolak.',o:[{t:'Tidak dapat disimpulkan',ok:true},{t:'Ya, pasti benar',w:'Ada gambar yang membuatnya salah.'},{t:'Pasti salah',w:'Ada gambar yang membuatnya benar. Jadi ia mungkin benar, bukan pasti salah.'},{t:'Benar hanya jika semua peneliti adalah dokter',w:'Syarat itu tidak muncul dari premis.'}]},
+ {q:'Suku berikutnya dari <b>2, 3, 5, 9, 17, …</b> adalah',e:'Selisihnya $1, 2, 4, 8$, lalu $16$. Jadi $17 + 16 = 33$.',o:[{t:'33',ok:true},{t:'31',w:'Itu $17 + 14$, selisih $14$ tidak mengikuti pola.'},{t:'34',w:'Itu $17 + 17$.'},{t:'35',w:'Itu $17 + 18$.'}]},
+ {q:'Lima orang (P, Q, R, S, T) mengantre. S paling depan. P di depan Q. R tepat di belakang Q. T tepat di depan P. <b>Siapa di posisi ketiga?</b>',e:'Antrean: S, T, P, Q, R.',o:[{t:'P',ok:true},{t:'T',w:'T ada di posisi kedua.'},{t:'Q',w:'Q ada di posisi keempat.'},{t:'R',w:'R ada di posisi kelima.'}]},
+ {q:'Kota X melarang kendaraan pribadi selama enam bulan dan kemacetan turun 30%. Wali kota menyimpulkan larangan dipermanenkan. <b>Informasi yang paling melemahkan?</b>',e:'Pelemah terbaik menawarkan penjelasan lain atas penurunan kemacetan.',o:[{t:'Enam bulan itu bertepatan dengan libur panjang dan banyak warga keluar kota',ok:true},{t:'Biaya proyek larangan itu cukup besar',w:'Tidak menyentuh sebab-akibat.'},{t:'Kota lain yang menerapkan larangan serupa juga mengalami penurunan kemacetan',w:'Ini menguatkan.'},{t:'Ada warga yang mengeluhkan larangan tersebut',w:'Tidak relevan terhadap sebab penurunan kemacetan.'}]},
+ {q:'Pernyataan mana yang <b>ekuivalen</b> dengan "Jika siswa belajar, maka ia lulus"?',e:'Kontraposisi dari $p \\to q$ adalah $\\neg q \\to \\neg p$.',o:[{t:'Jika siswa tidak lulus, maka ia tidak belajar',ok:true},{t:'Jika siswa lulus, maka ia belajar',w:'Ini konvers, tidak ekuivalen.'},{t:'Jika siswa tidak belajar, maka ia tidak lulus',w:'Ini invers, tidak ekuivalen.'},{t:'Siswa belajar dan ia tidak lulus',w:'Ini ingkarannya, bukan ekuivalennya.'}]},
+ {q:'"Paling sedikit dua orang lolos seleksi." Jika regu beranggotakan lima orang, <b>jumlah yang mungkin lolos adalah …</b>',e:'"Paling sedikit dua" berarti dua atau lebih.',o:[{t:'Dua, tiga, empat, atau lima',ok:true},{t:'Tepat dua',w:'Itu "tepat dua", bukan "paling sedikit dua".'},{t:'Nol, satu, atau dua',w:'Itu "paling banyak dua".'},{t:'Hanya satu atau dua',w:'Satu tidak memenuhi dan tiga atau lebih juga mungkin.'}]}
+];
+var qi=0,qsc=0,qb=$('#quiz');
+function quiz(){
+  qb.innerHTML='';
+  if(qi>=QZ.length){
+    var pct=Math.round(qsc/QZ.length*100),msg=pct>=88?'Kuat. Konsepnya sudah terpasang.':pct>=63?'Cukup baik. Ulangi bagian yang masih meragukan.':'Mulai lagi dari bagian logika, lalu coba kuis ini kembali.';
+    qb.innerHTML='<div class="center"><div class="res-ring" style="--s:'+pct+'"><div>'+qsc+'/'+QZ.length+'</div></div><h3>'+msg+'</h3><div class="ctl" style="justify-content:center"><button class="btn pri" id="qre">Ulangi kuis</button></div></div>';
+    $('#qre').onclick=function(){qi=0;qsc=0;quiz()};return;
+  }
+  var head=h('div','meta','<span>Soal '+(qi+1)+' dari '+QZ.length+'</span><span class="score">Skor '+qsc+'</span>');
+  var pg=h('div','prog');pg.style.setProperty('--w',(qi/QZ.length*100)+'%');pg.appendChild(document.createElement('i'));pg.style.marginBottom='18px';
+  var nx=h('button','btn pri sm',qi<QZ.length-1?'Soal berikutnya →':'Lihat skor');nx.type='button';nx.hidden=true;nx.style.marginTop='16px';
+  nx.onclick=function(){qi++;quiz()};
+  qb.appendChild(head);qb.appendChild(pg);
+  qb.appendChild(mcq(QZ[qi],function(ok){if(ok)qsc++;$('.score',head).textContent='Skor '+qsc;nx.hidden=false;nx.focus({preventScroll:true})}));
+  qb.appendChild(nx);mj(qb);
+}
+quiz();
+
+/* ---------- timer ---------- */
+var tS=60,tN=1,tT=0,tId=null,C=339.29;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function tdraw(){
+  $('#tsec').textContent=tS;$('#tn').textContent=Math.min(tN,30);$('#ttot').textContent=fmt(tT);
+  $('#rarc').style.strokeDashoffset=String(C*(1-tS/60));
+  $('#rarc').style.transition='stroke-dashoffset 1s linear';
+}
+function tstop(){clearInterval(tId);tId=null;$('#tgo').textContent=tT>0&&tN<=30?'Lanjut':'Mulai'}
+function tnext(msg){
+  tN++;tS=60;
+  if(tN>30){tstop();$('#tmsg').textContent='Selesai. 30 soal dalam '+fmt(tT)+'.';$('#tgo').disabled=true;$('#tskip').disabled=true;tN=30;tdraw();return}
+  $('#tmsg').textContent=msg;tdraw();
+}
+$('#tgo').onclick=function(){
+  if(tId){tstop();$('#tmsg').textContent='Dijeda.';return}
+  $('#tgo').textContent='Jeda';$('#tmsg').textContent='Berjalan. Kerjakan soal ini sebelum waktu habis.';
+  tId=setInterval(function(){tS--;tT++;if(tS<=0){tnext('Waktu soal habis. Tandai, lanjutkan, dan kembali di akhir.')}else tdraw();if(tT>=1800)tstop()},1000);
+};
+$('#tskip').onclick=function(){if(!tId&&tT===0)return;tnext('Lanjut ke soal berikutnya.')};
+$('#trst').onclick=function(){tstop();tS=60;tN=1;tT=0;$('#tgo').disabled=false;$('#tskip').disabled=false;$('#tgo').textContent='Mulai';$('#tmsg').textContent='Tekan mulai. Jika satu soal melewati 1 menit, tandai dan lanjutkan, lalu kembali di akhir.';$('#rarc').style.transition='none';tdraw()};
+tdraw();
+
+/* ---------- plan ---------- */
+var PL=[
+ ['Minggu 1','Logika proposisi dan ingkaran',['Hafal tabel kebenaran dan ekuivalensi','Kerjakan 20 soal logika dan ingkaran']],
+ ['Minggu 2','Deduktif dan induktif',['Latih silogisme dengan diagram Venn','Kerjakan 30 soal deduktif dan induktif','Catat jenis kesalahan']],
+ ['Minggu 3','Analitik dan kritis',['Kerjakan 30 soal analitik dan kritis','Satu soal analitik tanpa batas waktu, lalu dengan waktu']],
+ ['Minggu 4','Simulasi',['Dua kali simulasi 30 soal dalam 30 menit','Analisis tiap soal yang salah']]
+];
+var plan={};
+try{plan=JSON.parse(localStorage.getItem('pu-plan')||'{}')||{}}catch(e){plan={}}
+var total=0;PL.forEach(function(w){total+=w[2].length});
+function psave(){try{localStorage.setItem('pu-plan',JSON.stringify(plan))}catch(e){}}
+function pstat(){var n=Object.keys(plan).filter(function(k){return plan[k]}).length;$('#planlab').textContent=n+' dari '+total+' tugas';$('#planpct').textContent=Math.round(n/total*100)+'%';$('#planbar').style.setProperty('--w',(n/total*100)+'%')}
+PL.forEach(function(w,wi){
+  var c=h('div','card week','<span class="tag">'+w[0]+'</span><h4>'+w[1]+'</h4>');
+  var l=h('div','checks');
+  w[2].forEach(function(t,ti){
+    var id='pl'+wi+'_'+ti,lb=h('label',null,'<input type="checkbox" id="'+id+'"><span>'+t+'</span>');
+    var cb=$('input',lb);cb.checked=!!plan[id];cb.onchange=function(){plan[id]=cb.checked;psave();pstat()};l.appendChild(lb);
+  });
+  c.appendChild(l);$('#plan').appendChild(c);
+});
+pstat();
+
+/* ---------- error analysis ---------- */
+var ER=[['Salah membaca kata kunci','Garis bawahi kuantor dan kata hubung ("semua", "sebagian", "hanya jika") sebelum menjawab.'],['Memakai asumsi sendiri','Tanyakan pada tiap langkah: apakah ini tertulis, atau pasti mengikuti dari yang tertulis?'],['Salah menggambar kerangka','Latih pola baku: garis untuk urutan, tabel untuk jadwal, blok untuk pasangan yang bersebelahan.'],['Kehabisan waktu','Latih batas 1 menit per soal. Lewati soal panjang dan kembali di akhir.']];
+$('#err').innerHTML=ER.map(function(e){return '<details class="ac"><summary>'+e[0]+'</summary><div class="in">'+e[1]+'</div></details>'}).join('');
+})();
+</script>
+
+</body></html>
