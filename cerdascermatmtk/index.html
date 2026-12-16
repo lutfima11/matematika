@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cerdas Cermat Matematika · SMA IT Insan Sejahtera</title>
+<link rel="icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhPUEtv08WqZEeiRoi0cMj-216n-GveWPa3fCq-EnyR_kTw9JqZp8zeAUEMfwVFjDZm9LOdRlncDQfI_w6CnpXHlDPSsLtj8XiktLkl2j4FIg6Zv9uWS4-aZMR5hgmKdWmE2X45A3_wBXO_8F2qAvoxxqqudEDbzd-OwyuP3LjqEXXxdnGTxA6DeW1s40yu/s2111/logo_clean.png">
+<meta name="description" content="Aplikasi lomba cerdas cermat matematika untuk Papan Interaktif Digital: 3 kelompok, babak soal wajib dan babak rebutan dengan buzzer sentuh.">
+<style>
+:root{--bg:#e6f5ff;--bg2:#ffffff;--chalk:#1f2a5a;--dim:#5b6a9a;--line:#a9d3f2;--pri:#6c4cf0;--pri-d:#4a30c9;--pri-l:#cfc5fb;--aks1:#ffd23f;--aks2:#ff9f45;--aks-d:#ff8a2a;--aks-l:#fff6cc;--t1:#ffb21f;--t2:#25b9ee;--t3:#ff5fa2;--ok:#2fcf7a;--no:#ff5a4f}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{height:100vh;height:100dvh;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg font-family='Arial' font-weight='700' font-size='44' fill='%23607080' fill-opacity='.08'%3E%3Ctext x='14' y='60'%3E%2B%3C/text%3E%3Ctext x='130' y='90'%3E%C3%B7%3C/text%3E%3Ctext x='50' y='180'%3E%C3%97%3C/text%3E%3Ctext x='160' y='200'%3E%CF%80%3C/text%3E%3C/g%3E%3C/svg%3E");color:var(--chalk);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-size:clamp(12px,min(1.5vw,2.6vh),28px);display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none}
+header{display:flex;align-items:center;justify-content:space-between;padding:1.2vh 2vw;background:linear-gradient(90deg,var(--aks1),var(--aks2));box-shadow:0 4px 0 var(--aks-d)}
+#fs{background:none;border:0;box-shadow:none;padding:0;width:5vh;height:5vh;color:var(--chalk);border-radius:8px}#fs:hover{background:rgba(255,255,255,.35)}#fs:active{transform:none;box-shadow:none}
+.brand{display:flex;align-items:center;gap:1.2vw}.logo{height:7vh;width:auto;display:block}.logo.big{height:15vh}.school{font-weight:700;color:var(--chalk);opacity:.8;font-size:.85em}
+header h1{font-size:1.6em;font-weight:800}
+header .tag{color:var(--chalk);font-weight:700}
+button{font:inherit;font-weight:700;color:var(--chalk);background:#fff;border:3px solid var(--line);border-radius:14px;padding:.6em 1.1em;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 0 var(--line);transition:transform .08s}button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+button:hover{border-color:var(--chalk)}
+button:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+button.main{background:var(--pri);color:#fff;border-color:var(--pri-d);box-shadow:0 4px 0 var(--pri-d)}
+button.ok{background:var(--ok);color:#06210f;border-color:#1ea85f;box-shadow:0 4px 0 #1ea85f}
+button.no{background:var(--no);color:#fff;border-color:#d63d33;box-shadow:0 4px 0 #d63d33}
+main{flex:1;min-height:0;display:flex;flex-direction:column;padding:1.6vh 3vw;gap:1.6vh;overflow:hidden}
+.center{margin:auto;text-align:center;display:flex;flex-direction:column;gap:2.5vh;align-items:center;width:100%}
+.title{font-size:clamp(1.8em,min(5vw,8.5vh),3.4em);line-height:1.1;font-weight:800;color:var(--pri)}
+.sub{color:var(--dim)}
+.setup{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;width:min(900px,100%)}
+.setup input{width:100%;font:inherit;font-weight:700;padding:.7em;border-radius:16px;border:4px solid;background:#fff;color:var(--chalk);text-align:center}
+.setup input:nth-child(1){border-color:var(--t1)}.setup input:nth-child(2){border-color:var(--t2)}.setup input:nth-child(3){border-color:var(--t3)}
+.bar{display:flex;gap:1.5vw;flex-wrap:wrap;align-items:center}
+.pill{padding:.3em .9em;background:#fff;border:3px solid var(--line);border-radius:99px;color:var(--chalk);font-weight:700}
+.turn{font-weight:700;padding:.3em .9em;border-radius:99px;color:#10241d}
+.qbox{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;border:5px solid var(--pri);border-radius:28px;box-shadow:0 8px 0 var(--pri-l);padding:2vh 3vw;font-weight:700;font-size:2.7em;line-height:1.35}
+.ans{font-size:.8em;color:#12a85c;margin-top:1vh}
+.timer{font-size:2.4em;font-weight:700;min-width:2.4em;text-align:center;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--no)}.timer{color:var(--pri)}
+.tbar{height:16px;background:#fff;border:3px solid var(--line);border-radius:9px;overflow:hidden;flex:1;min-width:120px}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,#2fcf7a,#ffd23f);width:100%;transition:width 1s linear}
+.actions{display:flex;gap:1vw;flex-wrap:wrap;justify-content:center}
+.buzz{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5vw}
+.buzz button{font-size:1.2em;font-weight:800;padding:.45em .5em;color:var(--chalk);border:4px solid #fff;border-radius:18px;box-shadow:0 5px 0 rgba(31,42,90,.25)}
+.buzz button small{font-size:.55em;font-weight:700;opacity:.85}
+.buzz button.dead{opacity:.25}
+.buzz button.win{border-color:var(--chalk);box-shadow:0 0 0 8px color-mix(in srgb,var(--pri) 35%,transparent)}
+footer{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw;padding:1.2vh 2vw 1.6vh;background:rgba(255,255,255,.65)}
+.card{border:4px solid;border-radius:20px;padding:.5em .9em;display:flex;align-items:center;justify-content:space-between;gap:.6em;background:#fff}
+.card.act{background:var(--aks-l);transform:scale(1.04);box-shadow:0 0 0 5px var(--aks2)}
+.card b{font-size:1.1em}.card .sc{font-size:2.4em;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.adj{display:flex;flex-direction:column;gap:4px}
+.adj button{padding:.1em .6em;border-radius:8px;font-size:.9em;box-shadow:none;border-width:2px}
+.rank{display:flex;flex-direction:column;gap:1.2vh;width:min(700px,100%)}
+.rank div{display:flex;justify-content:space-between;padding:.7em 1em;border-radius:18px;font-size:1.5em;font-weight:800;color:var(--chalk);border:4px solid #fff;box-shadow:0 5px 0 rgba(31,42,90,.2)}
+mjx-container{font-size:1em!important;margin:0 .05em!important}.qbox mjx-container{font-size:1.1em!important}
+@media(prefers-reduced-motion:reduce){.tbar i{transition:none}}
+@media(max-width:700px){.qbox{font-size:1.5em}.title{font-size:2em}footer{grid-template-columns:1fr}}
+.qbox svg.fig{height:22vh;max-width:100%;font-weight:700}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},svg:{fontCache:"global"}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img class="logo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhPUEtv08WqZEeiRoi0cMj-216n-GveWPa3fCq-EnyR_kTw9JqZp8zeAUEMfwVFjDZm9LOdRlncDQfI_w6CnpXHlDPSsLtj8XiktLkl2j4FIg6Zv9uWS4-aZMR5hgmKdWmE2X45A3_wBXO_8F2qAvoxxqqudEDbzd-OwyuP3LjqEXXxdnGTxA6DeW1s40yu/s2111/logo_clean.png" alt="Logo SMA IT Insan Sejahtera" onerror="this.style.display='none'"><div><h1>Cerdas Cermat Matematika</h1><div class="school">SMA IT Insan Sejahtera</div></div></div>
+  <div class="bar"><span class="tag" id="phaseTag"></span><button id="fs" title="Layar penuh" aria-label="Layar penuh"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path id="fsi" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+</header>
+<main id="stage"></main>
+<footer id="board"></footer>
+
+<script>
+/* ===== PAKET SOAL (q=soal, a=jawaban, t=detik, g=gambar SVG) ===== */
+const PAKET = [
+ [
+  {
+   "q": "Tuliskan bentuk paling sederhana: “5 kurangnya dari dua kali kuadrat dari jumlah \\(x\\) dan 3”.",
+   "a": "\\(2x^2+12x+13\\)",
+   "t": 45
+  },
+  {
+   "q": "Pada \\(4x^2y^3 - 7x^4 + 2xy - 9\\), tentukan jumlah derajat bentuk aljabar itu dan koefisien \\(x^4\\).",
+   "a": "\\(-2\\)",
+   "t": 45
+  },
+  {
+   "q": "Jika \\(p=-3\\) dan \\(q=2\\), tentukan nilai \\(p^2q - 2pq^2 + q^3\\).",
+   "a": "50",
+   "t": 45
+  },
+  {
+   "q": "Tentukan KPK dari \\(12p^3q\\), \\(18pq^4\\), dan \\(8p^2r\\).",
+   "a": "\\(72p^3q^4r\\)",
+   "t": 45
+  },
+  {
+   "q": "Kurangkan \\(3x^2-5x+2\\) dari \\(x^2+4x-7\\).",
+   "a": "\\(-2x^2+9x-9\\)",
+   "t": 45
+  },
+  {
+   "q": "Tentukan koefisien \\(x^2\\) pada penjabaran \\((x-2)^4\\).",
+   "a": "24",
+   "t": 45
+  },
+  {
+   "q": "Faktorkan \\(12a^3b^2 - 18a^2b^3 + 24a^2b^2\\).",
+   "a": "\\(6a^2b^2(2a-3b+4)\\)",
+   "t": 45
+  },
+  {
+   "q": "Sederhanakan \\(\\dfrac{3}{x-2}-\\dfrac{2}{x+3}\\).",
+   "a": "\\(\\dfrac{x+13}{(x-2)(x+3)}\\)",
+   "t": 45
+  },
+  {
+   "q": "Sederhanakan \\(\\dfrac{1+\\frac{5}{x}+\\frac{6}{x^2}}{1-\\frac{9}{x^2}}\\).",
+   "a": "\\(\\dfrac{x+2}{x-3}\\)",
+   "t": 45
+  },
+  {
+   "q": "Sebuah persegi panjang dipotong persegi di salah satu sudutnya. Jika keliling daerah yang diarsir 38 cm, berapakah luasnya?",
+   "a": "63 cm\\(^2\\)",
+   "g": "<svg class=\"fig\" viewBox=\"0 0 300 170\" font-size=\"15\" fill=\"#1f2a5a\" text-anchor=\"middle\"><path d=\"M70 30H190V70H230V135H70Z\" fill=\"#cfd8ff\" stroke=\"#1f2a5a\"/><path d=\"M190 30H230V70\" fill=\"none\" stroke=\"#1f2a5a\" stroke-dasharray=\"5\"/><text x=\"150\" y=\"155\">(2x + 1) cm</text><text x=\"32\" y=\"88\">(x + 3) cm</text><text x=\"210\" y=\"22\">x cm</text><text x=\"255\" y=\"55\">x cm</text></svg>",
+   "t": 45
+  }
+ ],
+ [
+  {
+   "q": "Harga buku \\(x\\) rupiah dan pensil Rp1.500 lebih murah. Tuliskan bentuk aljabar kembalian dari Rp50.000 untuk 4 buku dan 3 pensil.",
+   "a": "\\(54.500-7x\\) rupiah",
+   "t": 45
+  },
+  {
+   "q": "Pada hasil \\((3x-4)(2x+5)-(x-3)^2\\), tentukan jumlah koefisien \\(x\\) dan konstanta.",
+   "a": "\\(-16\\)",
+   "t": 45
+  },
+  {
+   "q": "Sederhanakan \\((-2a^2b)^3\\times(3ab^2)^2 : (12a^5b^4)\\).",
+   "a": "\\(-6a^3b^3\\)",
+   "t": 45
+  },
+  {
+   "q": "Tentukan FPB dari \\(36x^4y^2z\\), \\(54x^2y^5\\), dan \\(90x^3y^3z^2\\).",
+   "a": "\\(18x^2y^2\\)",
+   "t": 45
+  },
+  {
+   "q": "Tentukan hasil \\((15x^4-20x^3+10x^2):5x^2\\).",
+   "a": "\\(3x^2-4x+2\\)",
+   "t": 45
+  },
+  {
+   "q": "Tentukan koefisien \\(xy\\) pada penjabaran \\((3x-2y+5)^2\\).",
+   "a": "\\(-12\\)",
+   "t": 45
+  },
+  {
+   "q": "Faktorkan sampai tuntas \\(18x^2-50y^2\\).",
+   "a": "\\(2(3x-5y)(3x+5y)\\)",
+   "t": 45
+  },
+  {
+   "q": "Sederhanakan \\(\\dfrac{2x^2+11x+12}{4x^2-9}\\).",
+   "a": "\\(\\dfrac{x+4}{2x-3}\\)",
+   "t": 45
+  },
+  {
+   "q": "Sederhanakan \\(\\dfrac{x^2-16}{x^2+3x} : \\dfrac{x-4}{x+3}\\).",
+   "a": "\\(\\dfrac{x+4}{x}\\)",
+   "t": 45
+  },
+  {
+   "q": "Taman dikelilingi jalan selebar 2 m. Jika luas jalan 88 m\\(^2\\), berapakah luas taman?",
+   "a": "77 m\\(^2\\)",
+   "g": "<svg class=\"fig\" viewBox=\"0 0 300 170\" font-size=\"15\" fill=\"#1f2a5a\" text-anchor=\"middle\"><rect x=\"50\" y=\"10\" width=\"200\" height=\"130\" fill=\"#ffe9a8\" stroke=\"#1f2a5a\" /><rect x=\"75\" y=\"35\" width=\"150\" height=\"80\" fill=\"#bfeecb\" stroke=\"#1f2a5a\" /><text x=\"150\" y=\"80\">Taman</text><text x=\"150\" y=\"130\">(x + 4) m</text><text x=\"98\" y=\"65\">x m</text><text x=\"150\" y=\"28\">2 m</text><text x=\"62\" y=\"80\">2 m</text></svg>",
+   "t": 45
+  }
+ ],
+ [
+  {
+   "q": "Nilai \\(2x^2-kx+5\\) untuk \\(x=-3\\) adalah 38. Tentukan \\(k\\).",
+   "a": "5",
+   "t": 45
+  },
+  {
+   "q": "Sederhanakan \\(5x^2y-3xy^2+2yx^2+7y^2x-4x^2y\\).",
+   "a": "\\(3x^2y+4xy^2\\)",
+   "t": 45
+  },
+  {
+   "q": "Umur Ani \\(a\\) tahun. Umur ayahnya 4 tahun lebih dari tiga kali umur Ani. Tuliskan jumlah umur mereka 6 tahun lagi.",
+   "a": "\\(4a+16\\) tahun",
+   "t": 45
+  },
+  {
+   "q": "FPB dua suku adalah \\(6x^2y\\) dan KPK-nya \\(36x^3y^4\\). Jika salah satu suku \\(12x^3y\\), tentukan suku lainnya.",
+   "a": "\\(18x^2y^4\\)",
+   "t": 45
+  },
+  {
+   "q": "Tentukan koefisien \\(x\\) pada hasil \\((2x-3)(x^2+x-4)\\).",
+   "a": "\\(-11\\)",
+   "t": 45
+  },
+  {
+   "q": "Sederhanakan \\((3x-4y)^2+(x+2y)(x-2y)\\).",
+   "a": "\\(10x^2-24xy+12y^2\\)",
+   "t": 45
+  },
+  {
+   "q": "Faktorkan \\(6x^2-x-15\\).",
+   "a": "\\((2x+3)(3x-5)\\)",
+   "t": 45
+  },
+  {
+   "q": "Sederhanakan \\(\\left(\\dfrac{-2x^2}{3y}\\right)^{3}\\times\\dfrac{9y^4}{4x^5}\\).",
+   "a": "\\(-\\dfrac{2xy}{3}\\)",
+   "t": 45
+  },
+  {
+   "q": "Sederhanakan \\(\\dfrac{\\frac{x}{2}-\\frac{8}{x}}{1-\\frac{4}{x}}\\).",
+   "a": "\\(\\dfrac{x+4}{2}\\)",
+   "t": 45
+  },
+  {
+   "q": "Persegi panjang dibagi empat bagian dengan luas seperti pada gambar. Jika kelilingnya 36 cm, berapakah luas seluruhnya (cm\\(^2\\))?",
+   "a": "80 cm\\(^2\\)",
+   "g": "<svg class=\"fig\" viewBox=\"0 0 300 170\" font-size=\"15\" fill=\"#1f2a5a\" text-anchor=\"middle\"><rect x=\"60\" y=\"10\" width=\"120\" height=\"90\" fill=\"#cfd8ff\" stroke=\"#1f2a5a\" /><rect x=\"180\" y=\"10\" width=\"60\" height=\"90\" fill=\"#cdeed6\" stroke=\"#1f2a5a\" /><rect x=\"60\" y=\"100\" width=\"120\" height=\"40\" fill=\"#cdeed6\" stroke=\"#1f2a5a\" /><rect x=\"180\" y=\"100\" width=\"60\" height=\"40\" fill=\"#fff1b8\" stroke=\"#1f2a5a\" /><text x=\"120\" y=\"60\">x²</text><text x=\"210\" y=\"60\">3x</text><text x=\"120\" y=\"126\">5x</text><text x=\"210\" y=\"126\">15</text></svg>",
+   "t": 45
+  }
+ ]
+];
+const REBUTAN = [
+ {
+  "q": "Jika \\(x + \\dfrac{1}{x} = 5\\), berapakah \\(x^2 + \\dfrac{1}{x^2}\\)?",
+  "a": "23"
+ },
+ {
+  "q": "Diketahui \\(a + b = 9\\) dan \\(ab = 14\\). Tentukan \\(a^2 + b^2\\).",
+  "a": "53"
+ },
+ {
+  "q": "Diketahui \\(x^2 - y^2 = 48\\) dan \\(x - y = 4\\). Tentukan nilai \\(x\\).",
+  "a": "8"
+ },
+ {
+  "q": "Faktorkan sampai tuntas: \\(x^4 - 16\\).",
+  "a": "\\((x-2)(x+2)(x^2+4)\\)"
+ },
+ {
+  "q": "Ubin aljabar berikut disusun menjadi persegi panjang. Jika kelilingnya 34 satuan, berapakah luasnya?",
+  "a": "72 satuan luas",
+  "g": "<svg class=\"fig\" viewBox=\"0 0 300 170\" font-size=\"15\" fill=\"#1f2a5a\" text-anchor=\"middle\"><rect x=\"70\" y=\"60\" width=\"80\" height=\"80\" fill=\"#cfd8ff\" stroke=\"#1f2a5a\" /><text x=\"110\" y=\"105\">x²</text><rect x=\"150\" y=\"60\" width=\"18\" height=\"80\" fill=\"#cdeed6\" stroke=\"#1f2a5a\" /><rect x=\"168\" y=\"60\" width=\"18\" height=\"80\" fill=\"#cdeed6\" stroke=\"#1f2a5a\" /><rect x=\"186\" y=\"60\" width=\"18\" height=\"80\" fill=\"#cdeed6\" stroke=\"#1f2a5a\" /><rect x=\"70\" y=\"46\" width=\"80\" height=\"14\" fill=\"#cdeed6\" stroke=\"#1f2a5a\" /><text x=\"110\" y=\"58\">x</text><rect x=\"70\" y=\"32\" width=\"80\" height=\"14\" fill=\"#cdeed6\" stroke=\"#1f2a5a\" /><text x=\"110\" y=\"44\">x</text><rect x=\"70\" y=\"18\" width=\"80\" height=\"14\" fill=\"#cdeed6\" stroke=\"#1f2a5a\" /><text x=\"110\" y=\"30\">x</text><rect x=\"70\" y=\"4\" width=\"80\" height=\"14\" fill=\"#cdeed6\" stroke=\"#1f2a5a\" /><text x=\"110\" y=\"16\">x</text><rect x=\"150\" y=\"46\" width=\"18\" height=\"14\" fill=\"#fff1b8\" stroke=\"#1f2a5a\" /><text x=\"159\" y=\"58\">1</text><rect x=\"150\" y=\"32\" width=\"18\" height=\"14\" fill=\"#fff1b8\" stroke=\"#1f2a5a\" /><text x=\"159\" y=\"44\">1</text><rect x=\"150\" y=\"18\" width=\"18\" height=\"14\" fill=\"#fff1b8\" stroke=\"#1f2a5a\" /><text x=\"159\" y=\"30\">1</text><rect x=\"150\" y=\"4\" width=\"18\" height=\"14\" fill=\"#fff1b8\" stroke=\"#1f2a5a\" /><text x=\"159\" y=\"16\">1</text><rect x=\"168\" y=\"46\" width=\"18\" height=\"14\" fill=\"#fff1b8\" stroke=\"#1f2a5a\" /><text x=\"177\" y=\"58\">1</text><rect x=\"168\" y=\"32\" width=\"18\" height=\"14\" fill=\"#fff1b8\" stroke=\"#1f2a5a\" /><text x=\"177\" y=\"44\">1</text><rect x=\"168\" y=\"18\" width=\"18\" height=\"14\" fill=\"#fff1b8\" stroke=\"#1f2a5a\" /><text x=\"177\" y=\"30\">1</text><rect x=\"168\" y=\"4\" width=\"18\" height=\"14\" fill=\"#fff1b8\" stroke=\"#1f2a5a\" /><text x=\"177\" y=\"16\">1</text><rect x=\"186\" y=\"46\" width=\"18\" height=\"14\" fill=\"#fff1b8\" stroke=\"#1f2a5a\" /><text x=\"195\" y=\"58\">1</text><rect x=\"186\" y=\"32\" width=\"18\" height=\"14\" fill=\"#fff1b8\" stroke=\"#1f2a5a\" /><text x=\"195\" y=\"44\">1</text><rect x=\"186\" y=\"18\" width=\"18\" height=\"14\" fill=\"#fff1b8\" stroke=\"#1f2a5a\" /><text x=\"195\" y=\"30\">1</text><rect x=\"186\" y=\"4\" width=\"18\" height=\"14\" fill=\"#fff1b8\" stroke=\"#1f2a5a\" /><text x=\"195\" y=\"16\">1</text><text x=\"159\" y=\"105\">x</text><text x=\"177\" y=\"105\">x</text><text x=\"195\" y=\"105\">x</text></svg>"
+ },
+ {
+  "q": "Berapakah jumlah semua koefisien pada penjabaran \\((2x - 3y)^5\\)?",
+  "a": "\\(-1\\)"
+ },
+ {
+  "q": "Sederhanakan \\(\\dfrac{x^2-5x+6}{x^2-9} : \\dfrac{x-2}{x+3}\\).",
+  "a": "1"
+ },
+ {
+  "q": "Kedua bangun berikut adalah persegi. Berapakah luas daerah yang diarsir?",
+  "a": "1400 cm\\(^2\\)",
+  "g": "<svg class=\"fig\" viewBox=\"0 0 300 170\" font-size=\"15\" fill=\"#1f2a5a\" text-anchor=\"middle\"><rect x=\"80\" y=\"5\" width=\"140\" height=\"140\" fill=\"#cfd8ff\" stroke=\"#1f2a5a\" /><rect x=\"110\" y=\"35\" width=\"80\" height=\"80\" fill=\"#fff\" stroke=\"#1f2a5a\" /><text x=\"150\" y=\"80\">43 cm</text><text x=\"150\" y=\"165\">57 cm</text></svg>"
+ },
+ {
+  "q": "I dan II adalah persegi, III dan IV adalah persegi panjang yang kongruen. Jika jumlah luas I dan II adalah 65 cm\\(^2\\), berapakah luas III?",
+  "a": "28 cm\\(^2\\)",
+  "g": "<svg class=\"fig\" viewBox=\"0 0 300 170\" font-size=\"15\" fill=\"#1f2a5a\" text-anchor=\"middle\"><rect x=\"80\" y=\"5\" width=\"140\" height=\"140\" fill=\"#fff\" stroke=\"#1f2a5a\" /><rect x=\"80\" y=\"60\" width=\"85\" height=\"85\" fill=\"#fff1b8\" stroke=\"#1f2a5a\" /><rect x=\"165\" y=\"5\" width=\"55\" height=\"55\" fill=\"#fff1b8\" stroke=\"#1f2a5a\" /><text x=\"122\" y=\"108\">I</text><text x=\"192\" y=\"38\">II</text><text x=\"192\" y=\"108\">III</text><text x=\"122\" y=\"38\">IV</text><text x=\"150\" y=\"165\">11 cm</text></svg>"
+ },
+ {
+  "q": "Jika \\(3x - 2y = 7\\), tentukan nilai \\(9x^2 - 12xy + 4y^2 - 5\\).",
+  "a": "44"
+ }
+];
+/* ===== PENGATURAN ===== */
+const CFG = {wajibPoin:10, wajibWaktu:45, rebutPoin:20, rebutMinus:10, rebutWaktu:30};
+const COL = ["var(--t1)","var(--t2)","var(--t3)"];
+
+const $ = s => document.querySelector(s);
+let S = {phase:"setup", teams:[{n:"Kelompok 1",s:0},{n:"Kelompok 2",s:0},{n:"Kelompok 3",s:0}],
+  tm:0, pk:0, pick:[null,null,null], i:0, rev:false, done:false, t:0, max:0, run:false, lock:null, ban:[], miss:false};
+let tick=null, ac=null;
+
+function beep(f=660,d=.25){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function fitQ(){const q=document.querySelector(".qbox");if(!q)return;q.style.fontSize="";let f=parseFloat(getComputedStyle(q).fontSize);while(q.scrollHeight>q.clientHeight+1&&f>14){f-=2;q.style.fontSize=f+"px"}}
+addEventListener("resize",fitQ);
+let mjQ=Promise.resolve();
+function typeset(){if(window.MathJax&&MathJax.typesetPromise){mjQ=mjQ.then(()=>MathJax.typesetPromise([$("#stage")])).catch(()=>{}).then(fitQ)}else fitQ()}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function stopT(){clearInterval(tick);tick=null;S.run=false}
+function startT(sec,onEnd){
+  stopT();S.t=S.max=sec;S.run=true;S.miss=false;paintT();
+  tick=setInterval(()=>{S.t--;paintT();if(S.t<=3&&S.t>0)beep(440,.1);if(S.t<=0){stopT();S.miss=true;beep(220,.6);paintT();onEnd&&onEnd()}},1000);
+}
+function paintT(){
+  const t=$("#tm"),b=$("#tb");if(!t)return;
+  t.textContent=S.t;t.classList.toggle("low",S.t<=5&&S.max>0);
+  b.style.width=(S.max?S.t/S.max*100:100)+"%";
+}
+
+function board(){
+  $("#board").style.display=S.phase==="setup"?"none":"";
+  $("#board").innerHTML=S.teams.map((t,k)=>{
+    const act=(S.phase==="wajib"&&S.tm===k)||(S.phase==="rebutan"&&S.lock===k);
+    return `<div class="card${act?" act":""}" style="border-color:${COL[k]}"><b>${esc(t.n)}</b><span class="sc">${t.s}</span>
+    <span class="adj"><button data-act="adj" data-k="${k}" data-d="5" aria-label="Tambah 5">+5</button><button data-act="adj" data-k="${k}" data-d="-5" aria-label="Kurangi 5">−5</button></span></div>`}).join("");
+}
+
+function render(){
+  const st=$("#stage"),P=S.phase;
+  $("#phaseTag").textContent={setup:"",pick:"Pilih Paket Soal Wajib",turn:"Babak 1 · Soal Wajib",wajib:"Babak 1 · Soal Wajib",rebutan:"Babak 2 · Rebutan",final:"Hasil Akhir",intro1:"Babak 1",intro2:"Babak 2"}[P]||"";
+  if(P==="setup"){
+    st.innerHTML=`<div class="center"><img class="logo big" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhPUEtv08WqZEeiRoi0cMj-216n-GveWPa3fCq-EnyR_kTw9JqZp8zeAUEMfwVFjDZm9LOdRlncDQfI_w6CnpXHlDPSsLtj8XiktLkl2j4FIg6Zv9uWS4-aZMR5hgmKdWmE2X45A3_wBXO_8F2qAvoxxqqudEDbzd-OwyuP3LjqEXXxdnGTxA6DeW1s40yu/s2111/logo_clean.png" alt="" onerror="this.style.display='none'"><div class="title">Lomba Cerdas Cermat<br>Matematika</div><div class="sub" style="font-weight:700">SMA IT Insan Sejahtera</div><div class="sub">Isi nama kelompok, lalu mulai.</div>
+    <div class="setup">${S.teams.map((t,k)=>`<input data-k="${k}" value="${esc(t.n)}" aria-label="Nama kelompok ${k+1}" maxlength="20">`).join("")}</div>
+    <button class="main" data-act="start1">Lanjut: pilih paket soal</button></div>`;
+  }else if(P==="pick"){
+    const k=S.pk;
+    st.innerHTML=`<div class="center"><div class="title">Pilih Paket Soal Wajib</div><div class="sub">Tersedia ${PAKET.length} paket, masing-masing ${PAKET[0].length} soal.</div>
+    <span class="turn" style="background:${COL[k]};font-size:1.3em">${esc(S.teams[k].n)}, silakan memilih</span>
+    <div class="buzz" style="width:min(1300px,100%);grid-template-columns:repeat(${PAKET.length},1fr)">${PAKET.map((_,n)=>`<button data-act="pick" data-p="${n}" ${S.pick.includes(n)?"disabled":""} style="background:#fff;border-color:${COL[k]}">Paket ${n+1}<br><small>${S.pick.includes(n)?"diambil "+esc(S.teams[S.pick.indexOf(n)].n):"tersedia"}</small></button>`).join("")}</div></div>`;
+  }else if(P==="turn"){
+    const k=S.tm;
+    st.innerHTML=`<div class="center"><span class="turn" style="background:${COL[k]};font-size:1.3em">Babak 1 · Soal Wajib</span><div class="title">Giliran ${esc(S.teams[k].n)}</div>
+    <div class="sub">Mengerjakan Paket ${S.pick[k]+1} · ${PAKET[S.pick[k]].length} soal berurutan</div>
+    <button class="main" data-act="goturn">Mulai</button></div>`;
+  }else if(P==="intro2"){
+    st.innerHTML=`<div class="center"><div class="title">Babak 2: Rebutan</div><div class="sub">Kelompok menekan bel. Operator menyentuh tombol kelompok yang paling cepat (atau tekan 1, 2, 3).<br>Benar +${CFG.rebutPoin}, salah −${CFG.rebutMinus}, kelompok lain boleh merebut.</div>
+    <button class="main" data-act="start2">Mulai Rebutan</button></div>`;
+  }else if(P==="wajib"){
+    const q=PAKET[S.pick[S.tm]][S.i],k=S.tm,N=PAKET[S.pick[k]].length;
+    st.innerHTML=`<div class="bar"><span class="pill">Soal ${S.i+1} dari ${N}</span><span class="turn" style="background:${COL[k]}">${esc(S.teams[k].n)} · Paket ${S.pick[k]+1}</span>
+      <span class="tbar"><i id="tb"></i></span><span class="timer" id="tm">${CFG.wajibWaktu}</span></div>
+      <div class="qbox"><div>${esc(q.q)}${q.g?"<br>"+q.g:""}<div class="ans" id="ans"></div></div></div>
+      <div class="actions"><button class="main" data-act="wt" id="bt">Ulang waktu</button><button data-act="rev">Tampilkan jawaban</button>
+      <button class="ok" data-act="wok">Benar +${CFG.wajibPoin}</button><button class="no" data-act="wno">Salah</button>
+      <button class="main" data-act="wnext">${S.i===N-1?(S.tm===2?"Selesai Babak 1":"Selesai giliran"):"Soal berikutnya"}</button></div>`;
+    S.t=S.max=0;paintT();$("#tm").textContent=q.t||CFG.wajibWaktu;$("#tb").style.width="100%";
+    $("#ans").textContent=S.rev?"Jawaban: "+q.a:"";
+    $("[data-act=wok]").disabled=$("[data-act=wno]").disabled=S.done;if(!S.done)startT(q.t||CFG.wajibWaktu);
+  }else if(P==="rebutan"){
+    const q=REBUTAN[S.i];
+    st.innerHTML=`<div class="bar"><span class="pill">Rebutan ${S.i+1} dari ${REBUTAN.length}</span><span class="turn" id="who" style="background:#fff;border:3px solid var(--line)">Menunggu bel</span>
+      <span class="tbar"><i id="tb"></i></span><span class="timer" id="tm">${CFG.rebutWaktu}</span></div>
+      <div class="qbox"><div>${esc(q.q)}${q.g?"<br>"+q.g:""}<div class="ans" id="ans"></div></div></div>
+      <div class="buzz">${S.teams.map((t,k)=>`<button data-act="buzz" data-k="${k}" style="background:${COL[k]}" id="bz${k}">${k+1}. ${esc(t.n)}</button>`).join("")}</div>
+      <div class="actions"><button class="ok" data-act="rok" id="rok">Benar +${CFG.rebutPoin}</button><button class="no" data-act="rno" id="rno">Salah −${CFG.rebutMinus}</button>
+      <button data-act="rev">Tampilkan jawaban</button><button data-act="rskip">Reset buzzer</button>
+      <button class="main" data-act="rnext">${S.i===REBUTAN.length-1?"Selesai Rebutan":"Soal berikutnya"}</button></div>`;
+    S.t=S.max=0;paintT();$("#tm").textContent=CFG.rebutWaktu;$("#tb").style.width="100%";
+    $("#ans").textContent=S.rev?"Jawaban: "+q.a:"";
+    buzzUI();
+  }else if(P==="final"){
+    const r=S.teams.map((t,k)=>({...t,k})).sort((a,b)=>b.s-a.s);
+    st.innerHTML=`<div class="center"><div class="title">Hasil Akhir</div><div class="rank">${r.map((t,j)=>`<div style="background:${COL[t.k]}"><span>${j+1}. ${esc(t.n)}</span><span>${t.s}</span></div>`).join("")}</div>
+    <div class="actions"><button data-act="again">Main lagi</button></div></div>`;
+  }
+  board();typeset();
+}
+
+function buzzUI(){
+  S.teams.forEach((t,k)=>{const b=$("#bz"+k);if(!b)return;
+    b.classList.toggle("win",S.lock===k);
+    b.classList.toggle("dead",S.ban.includes(k)||(S.lock!==null&&S.lock!==k));
+    b.disabled=S.done||S.ban.includes(k)||S.lock!==null});
+  const w=$("#who");if(w){
+    if(S.lock!==null){w.textContent="Menjawab: "+S.teams[S.lock].n;w.style.background=COL[S.lock]}
+    else if(S.done){w.textContent="Soal selesai";w.style.background="#cfd8ee"}
+    else{w.textContent=S.ban.length?"Direbut! Menunggu bel kelompok lain":"Menunggu bel";w.style.background="#fff"}}
+  if($("#rok")){$("#rok").disabled=$("#rno").disabled=S.lock===null}
+  board();
+}
+
+function buzz(k){
+  if(S.phase!=="rebutan"||S.lock!==null||S.done||S.ban.includes(k))return;
+  S.lock=k;beep(880,.3);
+  startT(CFG.rebutWaktu,()=>{});buzzUI();
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act,k=+b.dataset.k;setTimeout(typeset,0);
+  if(a==="adj"){S.teams[k].s+=+b.dataset.d;board();return}
+  if(a==="fs"){return}
+  if(a==="start1"){S.phase="pick";S.pk=0;S.pick=[null,null,null];render()}
+  else if(a==="pick"){S.pick[S.pk]=+b.dataset.p;S.pk++;if(S.pk>=3){S.tm=0;S.phase="turn"}render()}
+  else if(a==="goturn"){S.phase="wajib";S.i=0;S.rev=S.done=false;render()}
+  else if(a==="wt"){startT(PAKET[S.pick[S.tm]][S.i].t||CFG.wajibWaktu)}
+  else if(a==="rev"){S.rev=true;$("#ans").textContent="Jawaban: "+(S.phase==="wajib"?PAKET[S.pick[S.tm]]:REBUTAN)[S.i].a}
+  else if(a==="wok"){stopT();S.teams[S.tm].s+=CFG.wajibPoin;S.done=true;beep(990,.4);render();$("#ans").textContent="Jawaban: "+PAKET[S.pick[S.tm]][S.i].a;S.rev=true}
+  else if(a==="wno"){stopT();S.done=true;beep(200,.4);render();S.rev=true;$("#ans").textContent="Jawaban: "+PAKET[S.pick[S.tm]][S.i].a}
+  else if(a==="wnext"){stopT();S.rev=S.done=false;S.i++;if(S.i>=PAKET[S.pick[S.tm]].length){S.i=0;S.tm++;S.phase=S.tm>=3?"intro2":"turn"}render()}
+  else if(a==="start2"){S.phase="rebutan";S.i=0;resetQ();render()}
+  else if(a==="buzz"){buzz(k)}
+  else if(a==="rok"&&S.lock!==null&&!S.done){stopT();S.teams[S.lock].s+=CFG.rebutPoin;S.done=true;S.rev=true;beep(990,.4);S.lock=S.lock;
+    $("#ans").textContent="Jawaban: "+REBUTAN[S.i].a;buzzUI();const w=$("#who");w.textContent="Benar! "+S.teams[S.lock].n}
+  else if(a==="rno"&&S.lock!==null&&!S.done){stopT();S.teams[S.lock].s-=CFG.rebutMinus;S.ban.push(S.lock);S.lock=null;beep(200,.4);
+    if(S.ban.length>=3){S.done=true;S.rev=true;$("#ans").textContent="Jawaban: "+REBUTAN[S.i].a}
+    $("#tm").textContent=CFG.rebutWaktu;$("#tb").style.width="100%";buzzUI()}
+  else if(a==="rskip"){stopT();resetQ();S.rev=false;render()}
+  else if(a==="rnext"){stopT();S.i++;if(S.i>=REBUTAN.length){S.phase="final"}else resetQ();render()}
+  else if(a==="again"){S.teams.forEach(t=>t.s=0);S.phase="setup";S.i=0;S.tm=0;S.pk=0;S.pick=[null,null,null];resetQ();render()}
+});
+function resetQ(){S.lock=null;S.ban=[];S.done=false;S.rev=false;stopT()}
+
+document.addEventListener("input",e=>{if(e.target.dataset.k!==undefined&&S.phase==="setup"){S.teams[+e.target.dataset.k].n=e.target.value||("Kelompok "+(+e.target.dataset.k+1));board()}});
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(["1","2","3"].includes(e.key))buzz(+e.key-1);
+});
+document.addEventListener("fullscreenchange",()=>$("#fsi").setAttribute("d",document.fullscreenElement?"M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5":"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"));
+$("#fs").addEventListener("click",()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()});
+
+/* ===== TEMA OTOMATIS DARI LOGO (isi BRAND untuk mengunci warna, mis. pri:"#0b6b3a", aks:"#f2b01e") ===== */
+const BRAND={pri:"",aks:""};
+function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=M===r?((g-b)/d)%6:M===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360}return[h,s,l]}
+function hex2hsl(x){x=x.replace("#","");return rgb2hsl(parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4,6),16))}
+function setTheme(h1,s1,h2){
+  const R=document.documentElement.style,S1=Math.min(.75,Math.max(.5,s1)),c=(h,s,l)=>`hsl(${Math.round(h)} ${Math.round(s*100)}% ${Math.round(l*100)}%)`;
+  const v={"--pri":c(h1,S1,.34),"--pri-d":c(h1,S1,.22),"--pri-l":c(h1,S1,.82),"--chalk":c(h1,.5,.14),"--dim":c(h1,.25,.36),"--bg":c(h1,.7,.95),"--line":c(h1,.45,.8),
+    "--aks1":c(h2,.9,.68),"--aks2":c(h2,.85,.54),"--aks-d":c(h2,.75,.38),"--aks-l":c(h2,.9,.9)};
+  for(const k in v)R.setProperty(k,v[k]);
+}
+function themeFromLogo(){
+  if(BRAND.pri){const a=hex2hsl(BRAND.pri),b=BRAND.aks?hex2hsl(BRAND.aks):[(a[0]+40)%360,1,.5];setTheme(a[0],a[1],b[0]);return}
+  const im=new Image();im.crossOrigin="anonymous";
+  im.onload=()=>{try{
+    const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");x.drawImage(im,0,0,64,64);
+    const d=x.getImageData(0,0,64,64).data,bk={};
+    for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const[h,s,l]=rgb2hsl(d[i],d[i+1],d[i+2]);if(s<.35||l<.18||l>.88)continue;
+      const k=Math.floor(h/20)%18,o=bk[k]||(bk[k]={n:0,r:0,g:0,b:0});o.n++;o.r+=d[i];o.g+=d[i+1];o.b+=d[i+2]}
+    const L=Object.values(bk).map(o=>rgb2hsl(o.r/o.n,o.g/o.n,o.b/o.n).concat(o.n)).sort((a,b)=>b[3]-a[3]);
+    if(!L.length)return;
+    const a=L[0],b=L.find(o=>{const dh=Math.abs(o[0]-a[0]);return Math.min(dh,360-dh)>=50&&o[3]>L[0][3]*.12});
+    setTheme(a[0],a[1],b?b[0]:(a[0]+40)%360);
+  }catch(e){}};
+  im.src=document.querySelector(".logo").src;
+}
+themeFromLogo();
+render();
+</script>
+</body>
+</html>
