@@ -297,7 +297,9 @@ function beep(f=660,d=.25){try{ac=ac||new (window.AudioContext||window.webkitAud
 function fitQ(){const q=document.querySelector(".qbox");if(!q)return;q.style.fontSize="";let f=parseFloat(getComputedStyle(q).fontSize);while(q.scrollHeight>q.clientHeight+1&&f>14){f-=2;q.style.fontSize=f+"px"}}
 addEventListener("resize",fitQ);
 let mjQ=Promise.resolve();
-function typeset(){if(window.MathJax&&MathJax.typesetPromise){mjQ=mjQ.then(()=>MathJax.typesetPromise([$("#stage")])).catch(()=>{}).then(fitQ)}else fitQ()}
+function typeset(){const st=$("#stage");
+  if(!st.textContent.includes("\\(")){fitQ();return}
+  if(window.MathJax&&MathJax.typesetPromise){mjQ=mjQ.then(()=>{MathJax.typesetClear();return MathJax.typesetPromise([st])}).catch(()=>{}).then(fitQ)}else fitQ()}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
 function stopT(){clearInterval(tick);tick=null;S.run=false}
@@ -472,19 +474,20 @@ const CLIENT=/[?&](peserta|join)\b/.test(location.search);
 let PEER=null,CONNS=[],TOKEN="";
 const mkTok=()=>Array.from({length:5},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.random()*32|0]).join("");
 function stateMsg(){return{t:"st",phase:S.phase,armed:S.phase==="rebutan"&&S.lock===null&&!S.done,lock:S.lock,ban:S.ban,names:S.teams.map(t=>t.n),score:S.teams.map(t=>t.s)}}
-function bcast(){if(!CONNS.length)return;const m=stateMsg();CONNS.forEach(c=>{try{c.open&&c.send(m)}catch(e){}})}
+let LASTJ="";
+function bcast(force){if(!CONNS.length)return;const m=stateMsg(),j=JSON.stringify(m);if(!force&&j===LASTJ)return;LASTJ=j;CONNS.forEach(c=>{try{c.open&&c.send(m)}catch(e){}})}
 function paintConn(err){const e=$("#conn");if(!e)return;const n=new Set(CONNS.filter(c=>c.open&&c.team!=null).map(c=>c.team)).size;
   e.style.display="";const rt=Math.max(0,...CONNS.filter(c=>c.open&&c.rtt!=null).map(c=>c.rtt));
   e.textContent=(window.Peer&&TOKEN&&!err)?`Token ${TOKEN} · ${n}/3 terhubung${n&&rt?" · ping "+rt+" ms":""}`:"Online: tidak tersedia"}
 function initHost(){
-  if(!window.pingT)window.pingT=setInterval(()=>CONNS.forEach(c=>{try{c.open&&c.send({t:"p",ts:performance.now()})}catch(e){}}),2000);
+  if(!window.pingT)window.pingT=setInterval(()=>{const now=performance.now();CONNS.forEach(c=>{try{if(now-c.lastQ>10000){c.close();return}c.open&&c.send({t:"p",ts:now})}catch(e){}});CONNS=CONNS.filter(c=>c.open||now-c.lastQ<=10000);paintConn()},2000);
   if(!window.Peer){paintConn();return}
   TOKEN=mkTok();PEER=new Peer("cc-"+TOKEN);
   PEER.on("open",()=>{paintConn();if(S.phase==="intro2")render()});
   PEER.on("error",e=>{if(e.type==="unavailable-id"){PEER.destroy();initHost()}else{TOKEN="";paintConn(1)}});
   PEER.on("disconnected",()=>{try{PEER.reconnect()}catch(e){}});
-  PEER.on("connection",c=>{CONNS.push(c);
-    c.on("data",m=>{if(m.t==="q"){c.rtt=Math.round(performance.now()-m.ts);paintConn()}else if(m.t==="hello"){c.team=+m.team;paintConn();bcast()}else if(m.t==="buzz"&&c.team>=0)buzz(c.team)});
+  PEER.on("connection",c=>{c.lastQ=performance.now();CONNS.push(c);
+    c.on("data",m=>{if(m.t==="q"){c.lastQ=performance.now();c.rtt=Math.round(performance.now()-m.ts);paintConn()}else if(m.t==="hello"){c.team=+m.team;CONNS.filter(x=>x!==c&&x.team===c.team).forEach(x=>{try{x.close()}catch(e){}});CONNS=CONNS.filter(x=>x===c||x.team!==c.team);paintConn();bcast(true)}else if(m.t==="buzz"&&c.team>=0)buzz(c.team)});
     c.on("close",()=>{CONNS=CONNS.filter(x=>x!==c);paintConn()})});
 }
 function initClient(){
