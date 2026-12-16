@@ -64,11 +64,12 @@ mjx-container{font-size:1em!important;margin:0 .05em!important}.qbox mjx-contain
 <body>
 <header>
   <div class="brand"><img class="logo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhPUEtv08WqZEeiRoi0cMj-216n-GveWPa3fCq-EnyR_kTw9JqZp8zeAUEMfwVFjDZm9LOdRlncDQfI_w6CnpXHlDPSsLtj8XiktLkl2j4FIg6Zv9uWS4-aZMR5hgmKdWmE2X45A3_wBXO_8F2qAvoxxqqudEDbzd-OwyuP3LjqEXXxdnGTxA6DeW1s40yu/s2111/logo_clean.png" alt="Logo SMA IT Insan Sejahtera" onerror="this.style.display='none'"><div><h1>Cerdas Cermat Matematika</h1><div class="school">SMA IT Insan Sejahtera</div></div></div>
-  <div class="bar"><span class="tag" id="phaseTag"></span><button id="fs" title="Layar penuh" aria-label="Layar penuh"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path id="fsi" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <div class="bar"><span class="pill" id="conn" style="display:none"></span><span class="tag" id="phaseTag"></span><button id="fs" title="Layar penuh" aria-label="Layar penuh"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path id="fsi" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 </header>
 <main id="stage"></main>
 <footer id="board"></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 /* ===== PAKET SOAL (q=soal, a=jawaban, t=detik, g=gambar SVG) ===== */
 const PAKET = [
@@ -305,7 +306,7 @@ function paintT(){
 }
 
 function board(){
-  $("#board").style.display=S.phase==="setup"?"none":"";
+  bcast();$("#board").style.display=S.phase==="setup"?"none":"";
   $("#board").innerHTML=S.teams.map((t,k)=>{
     const act=(S.phase==="wajib"&&S.tm===k)||(S.phase==="rebutan"&&S.lock===k);
     return `<div class="card${act?" act":""}" style="border-color:${COL[k]}"><b>${esc(t.n)}</b><span class="sc">${t.s}</span>
@@ -330,7 +331,8 @@ function render(){
     <div class="sub">Mengerjakan Paket ${S.pick[k]+1} · ${PAKET[S.pick[k]].length} soal berurutan</div>
     <button class="main" data-act="goturn">Mulai</button></div>`;
   }else if(P==="intro2"){
-    st.innerHTML=`<div class="center"><div class="title">Babak 2: Rebutan</div><div class="sub">Kelompok menekan bel. Operator menyentuh tombol kelompok yang paling cepat (atau tekan 1, 2, 3).<br>Benar +${CFG.rebutPoin}, salah −${CFG.rebutMinus}, kelompok lain boleh merebut.</div>
+    st.innerHTML=`<div class="center"><div class="title">Babak 2: Rebutan</div><div class="sub">Kelompok menekan tombol di laptop masing-masing (atau operator menyentuh tombol kelompok / tekan 1, 2, 3).<br>Benar +${CFG.rebutPoin}, salah −${CFG.rebutMinus}, kelompok lain boleh merebut.</div>
+    ${TOKEN?`<div class="sub" style="font-weight:700">Laptop peserta buka <u>${esc(location.host+location.pathname)}?peserta</u><br>Token: <b style="font-size:1.8em;letter-spacing:.15em;color:var(--pri)">${TOKEN}</b></div>`:`<div class="sub">Mode online tidak tersedia, gunakan tombol manual.</div>`}
     <button class="main" data-act="start2">Mulai Rebutan</button></div>`;
   }else if(P==="wajib"){
     const q=PAKET[S.pick[S.tm]][S.i],k=S.tm,N=PAKET[S.pick[k]].length;
@@ -442,7 +444,62 @@ function themeFromLogo(){
   im.src=document.querySelector(".logo").src;
 }
 themeFromLogo();
-render();
+
+/* ===== MODE ONLINE (WebRTC via PeerJS): peserta menekan tombol dari laptop sendiri ===== */
+const CLIENT=/[?&](peserta|join)\b/.test(location.search);
+let PEER=null,CONNS=[],TOKEN="";
+const mkTok=()=>Array.from({length:5},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.random()*32|0]).join("");
+function stateMsg(){return{t:"st",phase:S.phase,armed:S.phase==="rebutan"&&S.lock===null&&!S.done,lock:S.lock,ban:S.ban,names:S.teams.map(t=>t.n),score:S.teams.map(t=>t.s)}}
+function bcast(){if(!CONNS.length)return;const m=stateMsg();CONNS.forEach(c=>{try{c.open&&c.send(m)}catch(e){}})}
+function paintConn(err){const e=$("#conn");if(!e)return;const n=new Set(CONNS.filter(c=>c.open&&c.team!=null).map(c=>c.team)).size;
+  e.style.display="";e.textContent=(window.Peer&&TOKEN&&!err)?`Token ${TOKEN} · ${n}/3 terhubung`:"Online: tidak tersedia"}
+function initHost(){
+  if(!window.Peer){paintConn();return}
+  TOKEN=mkTok();PEER=new Peer("cc-"+TOKEN);
+  PEER.on("open",()=>{paintConn();if(S.phase==="intro2")render()});
+  PEER.on("error",e=>{if(e.type==="unavailable-id"){PEER.destroy();initHost()}else{TOKEN="";paintConn(1)}});
+  PEER.on("disconnected",()=>{try{PEER.reconnect()}catch(e){}});
+  PEER.on("connection",c=>{CONNS.push(c);
+    c.on("data",m=>{if(m.t==="hello"){c.team=+m.team;paintConn();bcast()}else if(m.t==="buzz"&&c.team>=0)buzz(c.team)});
+    c.on("close",()=>{CONNS=CONNS.filter(x=>x!==c);paintConn()})});
+}
+function initClient(){
+  document.querySelector("header .bar").style.display="none";$("#board").style.display="none";
+  const st=$("#stage"),Q=new URLSearchParams(location.search);
+  let team=(+Q.get("tim"))-1,tok=(Q.get("join")||"").toUpperCase(),msg="",peer=null,conn=null,ss=null;
+  function login(){
+    st.innerHTML=`<div class="center"><div class="title">Peserta Rebutan</div>
+    <input id="tok" value="${esc(tok)}" placeholder="TOKEN" maxlength="5" autocomplete="off" style="font:inherit;font-weight:800;font-size:2em;text-align:center;width:6em;padding:.3em;border-radius:16px;border:4px solid var(--pri);text-transform:uppercase">
+    <div class="actions">${[0,1,2].map(k=>`<button data-tm="${k}" style="border-color:${COL[k]};background:${team===k?COL[k]:"#fff"}">Kelompok ${k+1}</button>`).join("")}</div>
+    <button class="main" id="go">Sambung</button><div class="sub">${esc(msg)}</div></div>`}
+  function connect(){
+    msg="";st.innerHTML='<div class="center"><div class="title">Menyambung…</div></div>';
+    if(!window.Peer){msg="Koneksi online tidak tersedia.";login();return}
+    peer=new Peer();
+    peer.on("open",()=>{conn=peer.connect("cc-"+tok,{reliable:true});
+      conn.on("open",()=>conn.send({t:"hello",team}));
+      conn.on("data",m=>{if(m.t==="st"){ss=m;paint()}});
+      conn.on("close",()=>{ss=null;conn=null;msg="Terputus dari server. Muat ulang halaman.";login()})});
+    peer.on("error",e=>{msg=e.type==="peer-unavailable"?"Token tidak ditemukan.":"Gagal tersambung ("+e.type+").";ss=null;conn=null;login()});
+  }
+  function press(){if(conn&&conn.open&&ss&&ss.armed&&!ss.ban.includes(team)){conn.send({t:"buzz"});ss.armed=false;paint()}}
+  function paint(){
+    if(!ss)return;
+    const me=ss.lock===team,other=ss.lock!==null&&!me,out=ss.ban.includes(team);
+    let t="Menunggu babak rebutan",on=false;
+    if(ss.phase==="rebutan"){if(me)t="Anda menjawab!";else if(other)t=ss.names[ss.lock]+" menjawab";else if(out)t="Sudah salah, tunggu soal berikutnya";else if(ss.armed){t="TEKAN!";on=true}else t="Soal selesai"}
+    st.innerHTML=`<div class="center"><div class="sub" style="font-weight:700">${esc(ss.names[team])} · skor ${ss.score[team]}</div>
+    <button id="bz" ${on?"":"disabled"} style="width:min(85vw,1000px);height:46vh;font-size:3em;font-weight:800;border-radius:32px;border:6px solid #fff;color:var(--chalk);background:${COL[team]}">${esc(t)}</button>
+    <div class="sub">Atau tekan tombol ${team+1} / Spasi / Enter</div></div>`}
+  st.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.tm!==undefined){tok=$("#tok").value.trim().toUpperCase();team=+b.dataset.tm;login()}
+    else if(b.id==="go"){tok=$("#tok").value.trim().toUpperCase();if(team<0||tok.length<5){msg="Isi token dan pilih kelompok.";login();return}connect()}
+    else if(b.id==="bz")press()});
+  addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;
+    if(["1","2","3"].includes(e.key)?+e.key-1===team:(e.key===" "||e.key==="Enter")){e.preventDefault();press()}});
+  login();
+}
+if(CLIENT)initClient();else{render();initHost()}
 </script>
 </body>
 </html>
