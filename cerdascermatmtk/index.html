@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cerdas Cermat Matematika · SMA IT Insan Sejahtera</title>
 <link rel="icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhPUEtv08WqZEeiRoi0cMj-216n-GveWPa3fCq-EnyR_kTw9JqZp8zeAUEMfwVFjDZm9LOdRlncDQfI_w6CnpXHlDPSsLtj8XiktLkl2j4FIg6Zv9uWS4-aZMR5hgmKdWmE2X45A3_wBXO_8F2qAvoxxqqudEDbzd-OwyuP3LjqEXXxdnGTxA6DeW1s40yu/s2111/logo_clean.png">
-<meta name="description" content="Aplikasi lomba cerdas cermat matematika untuk Papan Interaktif Digital: 3 kelompok, babak soal wajib dan babak rebutan dengan buzzer sentuh.">
+<meta name="description" content="Aplikasi lomba cerdas cermat matematika untuk Papan Interaktif Digital: 4 kelompok, babak soal wajib dan babak rebutan dengan buzzer sentuh.">
 <style>
-:root{--bg:#e6f5ff;--bg2:#ffffff;--chalk:#1f2a5a;--dim:#5b6a9a;--line:#a9d3f2;--pri:#6c4cf0;--pri-d:#4a30c9;--pri-l:#cfc5fb;--aks1:#ffd23f;--aks2:#ff9f45;--aks-d:#ff8a2a;--aks-l:#fff6cc;--t1:#ffb21f;--t2:#25b9ee;--t3:#ff5fa2;--ok:#2fcf7a;--no:#ff5a4f}
+:root{--bg:#e6f5ff;--bg2:#ffffff;--chalk:#1f2a5a;--dim:#5b6a9a;--line:#a9d3f2;--pri:#6c4cf0;--pri-d:#4a30c9;--pri-l:#cfc5fb;--aks1:#ffd23f;--aks2:#ff9f45;--aks-d:#ff8a2a;--aks-l:#fff6cc;--t1:#ffb21f;--t2:#25b9ee;--t3:#ff5fa2;--t4:#9ad83a;--ok:#2fcf7a;--no:#ff5a4f}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{height:100vh;height:100dvh;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg font-family='Arial' font-weight='700' font-size='44' fill='%23607080' fill-opacity='.08'%3E%3Ctext x='14' y='60'%3E%2B%3C/text%3E%3Ctext x='130' y='90'%3E%C3%B7%3C/text%3E%3Ctext x='50' y='180'%3E%C3%97%3C/text%3E%3Ctext x='160' y='200'%3E%CF%80%3C/text%3E%3C/g%3E%3C/svg%3E");color:var(--chalk);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-size:clamp(12px,min(1.5vw,2.6vh),28px);display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -27,9 +27,9 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:1.6vh 3vw;ga
 .center{margin:auto;text-align:center;display:flex;flex-direction:column;gap:2.5vh;align-items:center;width:100%}
 .title{font-size:clamp(1.8em,min(5vw,8.5vh),3.4em);line-height:1.1;font-weight:800;color:var(--pri)}
 .sub{color:var(--dim)}
-.setup{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;width:min(900px,100%)}
+.setup{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;width:min(900px,100%)}
 .setup input{width:100%;font:inherit;font-weight:700;padding:.7em;border-radius:16px;border:4px solid;background:#fff;color:var(--chalk);text-align:center}
-.setup input:nth-child(1){border-color:var(--t1)}.setup input:nth-child(2){border-color:var(--t2)}.setup input:nth-child(3){border-color:var(--t3)}
+.setup input:nth-child(1){border-color:var(--t1)}.setup input:nth-child(2){border-color:var(--t2)}.setup input:nth-child(3){border-color:var(--t3)}.setup input:nth-child(4){border-color:var(--t4)}
 .bar{display:flex;gap:1.5vw;flex-wrap:wrap;align-items:center}
 .pill{padding:.3em .9em;background:#fff;border:3px solid var(--line);border-radius:99px;color:var(--chalk);font-weight:700}
 .turn{font-weight:700;padding:.3em .9em;border-radius:99px;color:#10241d}
@@ -40,12 +40,12 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:1.6vh 3vw;ga
 .tbar{height:16px;background:#fff;border:3px solid var(--line);border-radius:9px;overflow:hidden;flex:1;min-width:120px}
 .tbar i{display:block;height:100%;background:linear-gradient(90deg,#2fcf7a,#ffd23f);width:100%;transition:width 1s linear}
 .actions{display:flex;gap:1vw;flex-wrap:wrap;justify-content:center}
-.buzz{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5vw}
+.buzz{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5vw}
 .buzz button{font-size:1.2em;font-weight:800;padding:.45em .5em;color:var(--chalk);border:4px solid #fff;border-radius:18px;box-shadow:0 5px 0 rgba(31,42,90,.25)}
 .buzz button small{font-size:.55em;font-weight:700;opacity:.85}
 .buzz button.dead{opacity:.25}
 .buzz button.win{border-color:var(--chalk);box-shadow:0 0 0 8px color-mix(in srgb,var(--pri) 35%,transparent)}
-footer{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw;padding:1.2vh 2vw 1.6vh;background:rgba(255,255,255,.65)}
+footer{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vw;padding:1.2vh 2vw 1.6vh;background:rgba(255,255,255,.65)}
 .card{border:4px solid;border-radius:20px;padding:.5em .9em;display:flex;align-items:center;justify-content:space-between;gap:.6em;background:#fff}
 .card.act{background:var(--aks-l);transform:scale(1.04);box-shadow:0 0 0 5px var(--aks2)}
 .card b{font-size:1.1em}.card .sc{font-size:2.4em;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
@@ -293,11 +293,11 @@ const REBUTAN = [
 ];
 /* ===== PENGATURAN ===== */
 const CFG = {wajibPoin:10, wajibWaktu:45, rebutPoin:20, rebutMinus:10, rebutWaktu:30};
-const COL = ["var(--t1)","var(--t2)","var(--t3)"];
+const COL = ["var(--t1)","var(--t2)","var(--t3)","var(--t4)"];
 
 const $ = s => document.querySelector(s);
-let S = {phase:"setup", teams:[{n:"Kelompok 1",s:0},{n:"Kelompok 2",s:0},{n:"Kelompok 3",s:0}],
-  tm:0, pk:0, pick:[null,null,null], i:0, rev:false, done:false, t:0, max:0, run:false, lock:null, ban:[], miss:false};
+let S = {phase:"setup", teams:[{n:"Kelompok 1",s:0},{n:"Kelompok 2",s:0},{n:"Kelompok 3",s:0},{n:"Kelompok 4",s:0}],
+  tm:0, pk:0, pick:[null,null,null,null], i:0, rev:false, done:false, t:0, max:0, run:false, lock:null, ban:[], miss:false};
 let tick=null, ac=null;
 
 function beep(f=660,d=.25){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}}
@@ -346,7 +346,7 @@ function render(){
     <div class="sub">Mengerjakan Paket ${S.pick[k]+1} · ${PAKET[S.pick[k]].length} soal berurutan</div>
     <button class="main" data-act="goturn">Mulai</button></div>`;
   }else if(P==="intro2"){
-    st.innerHTML=`<div class="center"><div class="title">Babak 2: Rebutan</div><div class="sub">Kelompok menekan tombol di laptop masing-masing (atau operator menyentuh tombol kelompok / tekan 1, 2, 3).<br>Benar +${CFG.rebutPoin}, salah −${CFG.rebutMinus}, kelompok lain boleh merebut.</div>
+    st.innerHTML=`<div class="center"><div class="title">Babak 2: Rebutan</div><div class="sub">Kelompok menekan tombol di laptop masing-masing (atau operator menyentuh tombol kelompok / tekan 1, 2, 3, 4).<br>Benar +${CFG.rebutPoin}, salah −${CFG.rebutMinus}, kelompok lain boleh merebut.</div>
     ${TOKEN?`<div class="sub" style="font-weight:700">Laptop peserta buka <u>${esc(location.host+location.pathname)}?peserta</u><br>Token: <b style="font-size:1.8em;letter-spacing:.15em;color:var(--pri)">${TOKEN}</b></div>`:`<div class="sub">Mode online tidak tersedia, gunakan tombol manual.</div>`}
     <button class="main" data-act="start2">Mulai Rebutan</button></div>`;
   }else if(P==="wajib"){
@@ -404,31 +404,31 @@ document.addEventListener("click",e=>{
   const a=b.dataset.act,k=+b.dataset.k;setTimeout(typeset,0);
   if(a==="adj"){S.teams[k].s+=+b.dataset.d;board();return}
   if(a==="fs"){return}
-  if(a==="start1"){S.phase="pick";S.pk=0;S.pick=[null,null,null];render()}
-  else if(a==="pick"){S.pick[S.pk]=+b.dataset.p;S.pk++;if(S.pk>=3){S.tm=0;S.phase="turn"}render()}
+  if(a==="start1"){S.phase="pick";S.pk=0;S.pick=[null,null,null,null];render()}
+  else if(a==="pick"){S.pick[S.pk]=+b.dataset.p;S.pk++;if(S.pk>=4){S.tm=0;S.phase="turn"}render()}
   else if(a==="goturn"){S.phase="wajib";S.i=0;S.rev=S.done=false;render()}
   else if(a==="wt"){startT(PAKET[S.pick[S.tm]][S.i].t||CFG.wajibWaktu)}
   else if(a==="rev"){S.rev=true;$("#ans").textContent="Jawaban: "+(S.phase==="wajib"?PAKET[S.pick[S.tm]]:REBUTAN)[S.i].a}
   else if(a==="wok"){stopT();S.teams[S.tm].s+=CFG.wajibPoin;S.done=true;beep(990,.4);render();$("#ans").textContent="Jawaban: "+PAKET[S.pick[S.tm]][S.i].a;S.rev=true}
   else if(a==="wno"){stopT();S.done=true;beep(200,.4);render();S.rev=true;$("#ans").textContent="Jawaban: "+PAKET[S.pick[S.tm]][S.i].a}
-  else if(a==="wnext"){stopT();S.rev=S.done=false;S.i++;if(S.i>=PAKET[S.pick[S.tm]].length){S.i=0;S.tm++;S.phase=S.tm>=3?"intro2":"turn"}render()}
+  else if(a==="wnext"){stopT();S.rev=S.done=false;S.i++;if(S.i>=PAKET[S.pick[S.tm]].length){S.i=0;S.tm++;S.phase=S.tm>=4?"intro2":"turn"}render()}
   else if(a==="start2"){S.phase="rebutan";S.i=0;resetQ();render()}
   else if(a==="buzz"){buzz(k)}
   else if(a==="rok"&&S.lock!==null&&!S.done){stopT();S.teams[S.lock].s+=CFG.rebutPoin;S.done=true;S.rev=true;beep(990,.4);S.lock=S.lock;
     $("#ans").textContent="Jawaban: "+REBUTAN[S.i].a;buzzUI();const w=$("#who");w.textContent="Benar! "+S.teams[S.lock].n}
   else if(a==="rno"&&S.lock!==null&&!S.done){stopT();S.teams[S.lock].s-=CFG.rebutMinus;S.ban.push(S.lock);S.lock=null;beep(200,.4);
-    if(S.ban.length>=3){S.done=true;S.rev=true;$("#ans").textContent="Jawaban: "+REBUTAN[S.i].a}
+    if(S.ban.length>=4){S.done=true;S.rev=true;$("#ans").textContent="Jawaban: "+REBUTAN[S.i].a}
     $("#tm").textContent=(REBUTAN[S.i].t||CFG.rebutWaktu);$("#tb").style.width="100%";buzzUI()}
   else if(a==="rskip"){stopT();resetQ();S.rev=false;render()}
   else if(a==="rnext"){stopT();S.i++;if(S.i>=REBUTAN.length){S.phase="final"}else resetQ();render()}
-  else if(a==="again"){S.teams.forEach(t=>t.s=0);S.phase="setup";S.i=0;S.tm=0;S.pk=0;S.pick=[null,null,null];resetQ();render()}
+  else if(a==="again"){S.teams.forEach(t=>t.s=0);S.phase="setup";S.i=0;S.tm=0;S.pk=0;S.pick=[null,null,null,null];resetQ();render()}
 });
 function resetQ(){S.lock=null;S.ban=[];S.done=false;S.rev=false;stopT()}
 
 document.addEventListener("input",e=>{if(e.target.dataset.k!==undefined&&S.phase==="setup"){S.teams[+e.target.dataset.k].n=e.target.value||("Kelompok "+(+e.target.dataset.k+1));board()}});
 document.addEventListener("keydown",e=>{
   if(e.target.tagName==="INPUT")return;
-  if(["1","2","3"].includes(e.key))buzz(+e.key-1);
+  if(["1","2","3","4"].includes(e.key))buzz(+e.key-1);
 });
 document.addEventListener("fullscreenchange",()=>$("#fsi").setAttribute("d",document.fullscreenElement?"M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5":"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"));
 $("#fs").addEventListener("click",()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()});
@@ -485,7 +485,7 @@ let LASTJ="";
 function bcast(force){if(!CONNS.length)return;const m=stateMsg(),j=JSON.stringify(m);if(!force&&j===LASTJ)return;LASTJ=j;CONNS.forEach(c=>{try{c.open&&c.send(m)}catch(e){}})}
 function paintConn(err){const e=$("#conn");if(!e)return;const n=new Set(CONNS.filter(c=>c.open&&c.team!=null).map(c=>c.team)).size;
   e.style.display="";const rt=Math.max(0,...CONNS.filter(c=>c.open&&c.rtt!=null).map(c=>c.rtt));
-  e.textContent=(window.Peer&&TOKEN&&!err)?`Token ${TOKEN} · ${n}/3 terhubung${n&&rt?" · ping "+rt+" ms":""}`:"Online: tidak tersedia"}
+  e.textContent=(window.Peer&&TOKEN&&!err)?`Token ${TOKEN} · ${n}/4 terhubung${n&&rt?" · ping "+rt+" ms":""}`:"Online: tidak tersedia"}
 function initHost(){
   if(!window.pingT)window.pingT=setInterval(()=>{const now=performance.now();CONNS.forEach(c=>{try{if(now-c.lastQ>10000){c.close();return}c.open&&c.send({t:"p",ts:now})}catch(e){}});CONNS=CONNS.filter(c=>c.open||now-c.lastQ<=10000);paintConn()},2000);
   if(!window.Peer){paintConn();return}
@@ -504,7 +504,7 @@ function initClient(){
   function login(){
     st.innerHTML=`<div class="center"><div class="title">Peserta Rebutan</div>
     <input id="tok" value="${esc(tok)}" placeholder="TOKEN" maxlength="5" autocomplete="off" style="font:inherit;font-weight:800;font-size:2em;text-align:center;width:6em;padding:.3em;border-radius:16px;border:4px solid var(--pri);text-transform:uppercase">
-    <div class="actions">${[0,1,2].map(k=>`<button data-tm="${k}" style="border-color:${COL[k]};background:${team===k?COL[k]:"#fff"}">Kelompok ${k+1}</button>`).join("")}</div>
+    <div class="actions">${[0,1,2,3].map(k=>`<button data-tm="${k}" style="border-color:${COL[k]};background:${team===k?COL[k]:"#fff"}">Kelompok ${k+1}</button>`).join("")}</div>
     <button class="main" id="go">Sambung</button><div class="sub">${esc(msg)}</div></div>`}
   function connect(){
     msg="";st.innerHTML='<div class="center"><div class="title">Menyambung…</div></div>';
@@ -531,7 +531,7 @@ function initClient(){
     });
   st.addEventListener("pointerdown",e=>{if(e.target.closest("#bz"))press()});
   addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;
-    if(["1","2","3"].includes(e.key)?+e.key-1===team:(e.key===" "||e.key==="Enter")){e.preventDefault();press()}});
+    if(["1","2","3","4"].includes(e.key)?+e.key-1===team:(e.key===" "||e.key==="Enter")){e.preventDefault();press()}});
   login();
 }
 if(CLIENT)initClient();else{render();initHost()}
